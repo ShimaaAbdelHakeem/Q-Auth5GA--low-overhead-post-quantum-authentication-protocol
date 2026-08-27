@@ -1,0 +1,5 @@
+numpy>=1.24,<3
+matplotlib>=3.7,<4
+cryptography>=41
+# The paper used liboqs-python/liboqs 0.8.0. Install it using INSTALL.md
+# rather than relying on an unpinned current liboqs installation.

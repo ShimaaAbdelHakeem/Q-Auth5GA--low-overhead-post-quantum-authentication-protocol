@@ -1,0 +1,2156 @@
+Command: proverif qauth5g_security_full_v4.pvReturn code: 0
+===== STDOUT =====
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}in(c, gpk: pkey);
+    {3}event begin_phase1_etmu(gpk);
+    {4}out(c, sign(pkey_to_bits(gpk),sk_etmu))
+) | (
+    {5}!
+    {6}out(c, pk(sk_gnb));
+    {7}in(c, cert_gnb: bitstring);
+    {8}if (verify(cert_gnb,pk(sk_etmu)) = pkey_to_bits(pk(sk_gnb))) then
+    {9}event end_phase1_gnb(pk(sk_gnb))
+) | (
+    {10}!
+    {11}in(c, (v2i_msg: bitstring,sig_v2i: bitstring,pk_obu_msg: pkey));
+    {12}if (verify(sig_v2i,pk_obu_msg) = v2i_msg) then
+    {13}in(c, pid_u: pid);
+    {14}in(c, rand: bitstring);
+    {15}in(c, sn: bitstring);
+    {16}if (v2i_msg = quad(v2i_tag,pid_to_bits(pid_u),rand,sn)) then
+    {17}if (pid_u = derive_pid(KAMF,rand,sn)) then
+    {18}let ks_v2i: key = derive_v2i(KAMF,pqseed_tag) in
+    {19}let cred_u: bitstring = credential(pid_u,pk_obu_msg) in
+    {20}let credsig_u: bitstring = sign(cred_u,sk_gnb) in
+    {21}event end_V2I_GNB(pid_u);
+    {22}out(c, senc(pair(cred_u,credsig_u),ks_v2i));
+    {23}in(c, (full_msg: bitstring,sig_full: bitstring,pk_i: pkey));
+    {24}if (verify(sig_full,pk_i) = full_msg) then
+    {25}in(c, pid_i: pid);
+    {26}in(c, pid_j: pid);
+    {27}in(c, eph_shared: bitstring);
+    {28}if (full_msg = quad(credential(pid_i,pk_i),sign(credential(pid_i,pk_i),sk_gnb),pair(pid_to_bits(pid_i),pid_to_bits(pid_j)),eph_shared)) then
+    {29}let kv2v: key = derive_v2v(eph_shared,pid_i,pid_j) in
+    {30}event end_FULL_accepted(pid_i,pid_j);
+    {31}in(c, (payload: bitstring,mac1: bitstring,s: seqnum,ts2: timestamp));
+    {32}let kmac: key = derive_kmac(kv2v,ts2) in
+    {33}if (mac1 = hmac(pair(pair(payload,pid_to_bits(pid_i)),seq_to_bits(s)),kmac)) then
+    {34}event end_BSM_accepted(pid_i,pid_j,s)
+) | (
+    {35}!
+    {36}in(c, (report_body: bitstring,report_sig: bitstring,cred_rep: bitstring,credsig_rep: bitstring,pk_rep: pkey));
+    {37}if (verify(credsig_rep,pk(sk_gnb)) = cred_rep) then
+    {38}in(c, reporter: pid);
+    {39}in(c, target: pid);
+    {40}if (cred_rep = credential(reporter,pk_rep)) then
+    {41}if (verify(report_sig,pk_rep) = report_body) then
+    {42}if (report_body = triple(report_tag,pid_to_bits(reporter),pid_to_bits(target))) then
+    {43}event end_report_gnb(reporter,target);
+    {44}let req_body: bitstring = triple(revoke_tag,pid_to_bits(reporter),pid_to_bits(target)) in
+    {45}out(c, (req_body,sign(req_body,sk_gnb),reporter,target))
+) | (
+    {46}!
+    {47}in(c, (req_body_1: bitstring,req_sig: bitstring,reporter_1: pid,target_1: pid));
+    {48}if (verify(req_sig,pk(sk_gnb)) = req_body_1) then
+    {49}if (req_body_1 = triple(revoke_tag,pid_to_bits(reporter_1),pid_to_bits(target_1))) then
+    {50}event end_revoke_etmu(reporter_1,target_1)
+) | (
+    {51}!
+    {52}new rand_1: bitstring;
+    {53}new sn_1: bitstring;
+    {54}let seedpq: bitstring = derive_seedpq(KAMF,supi_tag) in
+    {55}let pid_u_1: pid = derive_pid(KAMF,rand_1,sn_1) in
+    {56}let ks_v2i_1: key = derive_v2i(KAMF,pqseed_tag) in
+    {57}let v2i_msg_1: bitstring = quad(v2i_tag,pid_to_bits(pid_u_1),rand_1,sn_1) in
+    {58}let sig_v2i_1: bitstring = sign(v2i_msg_1,sk_obu) in
+    {59}event begin_V2I_OBU(pid_u_1);
+    {60}out(c, (v2i_msg_1,sig_v2i_1,pk(sk_obu)));
+    {61}out(c, pid_u_1);
+    {62}out(c, rand_1);
+    {63}out(c, sn_1);
+    {64}in(c, x: bitstring);
+    {65}if (sdec(x,ks_v2i_1) = pair(credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb))) then
+    {66}new eph_shared_1: bitstring;
+    {67}let full_msg_1: bitstring = quad(credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb),pair(pid_to_bits(pid_u_1),pid_to_bits(pid_u_1)),eph_shared_1) in
+    {68}let sig_full_1: bitstring = sign(full_msg_1,sk_obu) in
+    {69}event begin_FULL_sent(pid_u_1,pid_u_1);
+    {70}out(c, (full_msg_1,sig_full_1,pk(sk_obu)));
+    {71}out(c, pid_u_1);
+    {72}out(c, pid_u_1);
+    {73}out(c, eph_shared_1);
+    {74}new payload_1: bitstring;
+    {75}new s_1: seqnum;
+    {76}new ts2_1: timestamp;
+    {77}let kv2v_1: key = derive_v2v(eph_shared_1,pid_u_1,pid_u_1) in
+    {78}let kmac_1: key = derive_kmac(kv2v_1,ts2_1) in
+    {79}let mac1_1: bitstring = hmac(pair(pair(payload_1,pid_to_bits(pid_u_1)),seq_to_bits(s_1)),kmac_1) in
+    {80}event begin_BSM_sent(pid_u_1,pid_u_1,s_1);
+    {81}out(c, (payload_1,mac1_1,s_1,ts2_1));
+    {82}new target_2: pid;
+    {83}let report_body_1: bitstring = triple(report_tag,pid_to_bits(pid_u_1),pid_to_bits(target_2)) in
+    {84}let report_sig_1: bitstring = sign(report_body_1,sk_obu) in
+    {85}event begin_report_obu(pid_u_1,target_2);
+    {86}out(c, (report_body_1,report_sig_1,credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb),pk(sk_obu)));
+    {87}out(c, pid_u_1);
+    {88}out(c, target_2)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+(
+    {1}!
+    {2}in(c, gpk: pkey);
+    {3}event begin_phase1_etmu(gpk);
+    {4}out(c, sign(pkey_to_bits(gpk),sk_etmu))
+) | (
+    {5}!
+    {6}out(c, pk(sk_gnb));
+    {7}in(c, cert_gnb: bitstring);
+    {8}if (verify(cert_gnb,pk(sk_etmu)) = pkey_to_bits(pk(sk_gnb))) then
+    {9}event end_phase1_gnb(pk(sk_gnb))
+) | (
+    {10}!
+    {11}in(c, (v2i_msg: bitstring,sig_v2i: bitstring,pk_obu_msg: pkey));
+    {12}if (verify(sig_v2i,pk_obu_msg) = v2i_msg) then
+    {13}in(c, pid_u: pid);
+    {14}in(c, rand: bitstring);
+    {15}in(c, sn: bitstring);
+    {16}if (v2i_msg = quad(v2i_tag,pid_to_bits(pid_u),rand,sn)) then
+    {17}if (pid_u = derive_pid(KAMF,rand,sn)) then
+    {21}event end_V2I_GNB(pid_u);
+    {19}let cred_u: bitstring = credential(pid_u,pk_obu_msg) in
+    {20}let credsig_u: bitstring = sign(cred_u,sk_gnb) in
+    {18}let ks_v2i: key = derive_v2i(KAMF,pqseed_tag) in
+    {22}out(c, senc(pair(cred_u,credsig_u),ks_v2i));
+    {23}in(c, (full_msg: bitstring,sig_full: bitstring,pk_i: pkey));
+    {24}if (verify(sig_full,pk_i) = full_msg) then
+    {25}in(c, pid_i: pid);
+    {26}in(c, pid_j: pid);
+    {27}in(c, eph_shared: bitstring);
+    {28}if (full_msg = quad(credential(pid_i,pk_i),sign(credential(pid_i,pk_i),sk_gnb),pair(pid_to_bits(pid_i),pid_to_bits(pid_j)),eph_shared)) then
+    {30}event end_FULL_accepted(pid_i,pid_j);
+    {31}in(c, (payload: bitstring,mac1: bitstring,s: seqnum,ts2: timestamp));
+    {29}let kv2v: key = derive_v2v(eph_shared,pid_i,pid_j) in
+    {32}let kmac: key = derive_kmac(kv2v,ts2) in
+    {33}if (mac1 = hmac(pair(pair(payload,pid_to_bits(pid_i)),seq_to_bits(s)),kmac)) then
+    {34}event end_BSM_accepted(pid_i,pid_j,s)
+) | (
+    {35}!
+    {36}in(c, (report_body: bitstring,report_sig: bitstring,cred_rep: bitstring,credsig_rep: bitstring,pk_rep: pkey));
+    {37}if (verify(credsig_rep,pk(sk_gnb)) = cred_rep) then
+    {38}in(c, reporter: pid);
+    {39}in(c, target: pid);
+    {40}if (cred_rep = credential(reporter,pk_rep)) then
+    {41}if (verify(report_sig,pk_rep) = report_body) then
+    {42}if (report_body = triple(report_tag,pid_to_bits(reporter),pid_to_bits(target))) then
+    {43}event end_report_gnb(reporter,target);
+    {44}let req_body: bitstring = triple(revoke_tag,pid_to_bits(reporter),pid_to_bits(target)) in
+    {45}out(c, (req_body,sign(req_body,sk_gnb),reporter,target))
+) | (
+    {46}!
+    {47}in(c, (req_body_1: bitstring,req_sig: bitstring,reporter_1: pid,target_1: pid));
+    {48}if (verify(req_sig,pk(sk_gnb)) = req_body_1) then
+    {49}if (req_body_1 = triple(revoke_tag,pid_to_bits(reporter_1),pid_to_bits(target_1))) then
+    {50}event end_revoke_etmu(reporter_1,target_1)
+) | (
+    {51}!
+    {52}new rand_1: bitstring;
+    {53}new sn_1: bitstring;
+    {55}let pid_u_1: pid = derive_pid(KAMF,rand_1,sn_1) in
+    {59}event begin_V2I_OBU(pid_u_1);
+    {57}let v2i_msg_1: bitstring = quad(v2i_tag,pid_to_bits(pid_u_1),rand_1,sn_1) in
+    {58}let sig_v2i_1: bitstring = sign(v2i_msg_1,sk_obu) in
+    {60}out(c, (v2i_msg_1,sig_v2i_1,pk(sk_obu)));
+    {61}out(c, pid_u_1);
+    {62}out(c, rand_1);
+    {63}out(c, sn_1);
+    {64}in(c, x: bitstring);
+    {56}let ks_v2i_1: key = derive_v2i(KAMF,pqseed_tag) in
+    {65}if (sdec(x,ks_v2i_1) = pair(credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb))) then
+    {66}new eph_shared_1: bitstring;
+    {69}event begin_FULL_sent(pid_u_1,pid_u_1);
+    {67}let full_msg_1: bitstring = quad(credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb),pair(pid_to_bits(pid_u_1),pid_to_bits(pid_u_1)),eph_shared_1) in
+    {68}let sig_full_1: bitstring = sign(full_msg_1,sk_obu) in
+    {70}out(c, (full_msg_1,sig_full_1,pk(sk_obu)));
+    {71}out(c, pid_u_1);
+    {72}out(c, pid_u_1);
+    {73}out(c, eph_shared_1);
+    {74}new payload_1: bitstring;
+    {75}new s_1: seqnum;
+    {76}new ts2_1: timestamp;
+    {80}event begin_BSM_sent(pid_u_1,pid_u_1,s_1);
+    {77}let kv2v_1: key = derive_v2v(eph_shared_1,pid_u_1,pid_u_1) in
+    {78}let kmac_1: key = derive_kmac(kv2v_1,ts2_1) in
+    {79}let mac1_1: bitstring = hmac(pair(pair(payload_1,pid_to_bits(pid_u_1)),seq_to_bits(s_1)),kmac_1) in
+    {81}out(c, (payload_1,mac1_1,s_1,ts2_1));
+    {82}new target_2: pid;
+    {85}event begin_report_obu(pid_u_1,target_2);
+    {83}let report_body_1: bitstring = triple(report_tag,pid_to_bits(pid_u_1),pid_to_bits(target_2)) in
+    {84}let report_sig_1: bitstring = sign(report_body_1,sk_obu) in
+    {86}out(c, (report_body_1,report_sig_1,credential(pid_u_1,pk(sk_obu)),sign(credential(pid_u_1,pk(sk_obu)),sk_gnb),pk(sk_obu)));
+    {87}out(c, pid_u_1);
+    {88}out(c, target_2)
+)
+
+-- Query not attacker(KAMF[]) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 52: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 53: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 54: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 56: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 57: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 64: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+Starting query not attacker(KAMF[])
+RESULT not attacker(KAMF[]) is true.
+-- Query event(end_phase1_gnb(gpk_1)) ==> event(begin_phase1_etmu(gpk_1)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: b-event(begin_phase1_etmu(gpk_1)) && attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+event begin_phase1_etmu(gpk_1) is executed at {3},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sign(pkey_to_bits(pk(sk_gnb[])),sk_etmu[])) -> event(end_phase1_gnb(pk(sk_gnb[])))
+(If the message sign(pkey_to_bits(pk(sk_gnb[])),sk_etmu[]) is received from the attacker at input {7},
+then event end_phase1_gnb(pk(sk_gnb[])) may be executed at {9}.)
+
+Clause 52: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 53: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 54: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 57: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 65: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 86 rules (52 with conclusion selected). Queue: 0 rules.
+Starting query event(end_phase1_gnb(gpk_1)) ==> event(begin_phase1_etmu(gpk_1))
+goal reachable: b-event(begin_phase1_etmu(pk(sk_gnb[]))) -> event(end_phase1_gnb(pk(sk_gnb[])))
+RESULT event(end_phase1_gnb(gpk_1)) ==> event(begin_phase1_etmu(gpk_1)) is true.
+-- Query event(end_V2I_GNB(p)) ==> event(begin_V2I_OBU(p)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> event(end_V2I_GNB(derive_pid(KAMF[],rand_2,sn_2)))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then event end_V2I_GNB(derive_pid(KAMF[],rand_2,sn_2)) may be executed at {21}.)
+
+Clause 52: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 53: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 54: b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+then the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(rand_2)
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+then the message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 57: b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(sn_2)
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+then the message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+rand_2 = rand_1[!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(eph_shared_2)
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 65: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) && b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> attacker(target_3)
+(If event begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2)) is executed at {59},
+the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 87 rules (52 with conclusion selected). Queue: 2 rules.
+Starting query event(end_V2I_GNB(p)) ==> event(begin_V2I_OBU(p))
+goal reachable: b-event(begin_V2I_OBU(derive_pid(KAMF[],rand_2,sn_2))) -> event(end_V2I_GNB(derive_pid(KAMF[],rand_2,sn_2)))
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+RESULT event(end_V2I_GNB(p)) ==> event(begin_V2I_OBU(p)) is true.
+-- Query event(end_FULL_accepted(a,b)) ==> event(begin_FULL_sent(a,b)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 52: attacker(eph_shared_2) && attacker(pid_j_1) && attacker(pid_i_1) && attacker((quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sign(quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sk),pk(sk))) && attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_1),pk(sk_1))) -> event(end_FULL_accepted(pid_i_1,pid_j_1))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_1),pk(sk_1)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+the message (quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sign(quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sk),pk(sk)) is received from the attacker at input {23},
+the message pid_i_1 is received from the attacker at input {25},
+the message pid_j_1 is received from the attacker at input {26},
+the message eph_shared_2 is received from the attacker at input {27},
+then event end_FULL_accepted(pid_i_1,pid_j_1) may be executed at {30}.)
+
+Clause 53: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 54: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 57: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 58: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 65: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)) is executed at {69},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 97 rules (50 with conclusion selected). Queue: 7 rules.
+Starting query event(end_FULL_accepted(a,b)) ==> event(begin_FULL_sent(a,b))
+goal reachable: b-event(begin_FULL_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2))) -> event(end_FULL_accepted(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)))
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+RESULT event(end_FULL_accepted(a,b)) ==> event(begin_FULL_sent(a,b)) is true.
+-- Query event(end_BSM_accepted(a,b,s_2)) ==> event(begin_BSM_sent(a,b,s_2)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 52: attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(pid_i_1)),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,pid_i_1,pid_j_1),ts2_2)),s_2,ts2_2)) && attacker(eph_shared_2) && attacker(pid_j_1) && attacker(pid_i_1) && attacker((quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sign(quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sk),pk(sk))) && attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_1),pk(sk_1))) -> event(end_BSM_accepted(pid_i_1,pid_j_1,s_2))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_1),pk(sk_1)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+the message (quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sign(quad(credential(pid_i_1,pk(sk)),sign(credential(pid_i_1,pk(sk)),sk_gnb[]),pair(pid_to_bits(pid_i_1),pid_to_bits(pid_j_1)),eph_shared_2),sk),pk(sk)) is received from the attacker at input {23},
+the message pid_i_1 is received from the attacker at input {25},
+the message pid_j_1 is received from the attacker at input {26},
+the message eph_shared_2 is received from the attacker at input {27},
+the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(pid_i_1)),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,pid_i_1,pid_j_1),ts2_2)),s_2,ts2_2) is received from the attacker at input {31},
+then event end_BSM_accepted(pid_i_1,pid_j_1,s_2) may be executed at {34}.)
+
+Clause 53: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 54: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 57: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: b-event(begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2) is executed at {80},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: b-event(begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2) is executed at {80},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: b-event(begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2) is executed at {80},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 65: b-event(begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2) is executed at {80},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 99 rules (51 with conclusion selected). Queue: 11 rules.
+Starting query event(end_BSM_accepted(a,b,s_2)) ==> event(begin_BSM_sent(a,b,s_2))
+goal reachable: b-event(begin_BSM_sent(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2)) -> event(end_BSM_accepted(derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2),s_2))
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+RESULT event(end_BSM_accepted(a,b,s_2)) ==> event(begin_BSM_sent(a,b,s_2)) is true.
+-- Query event(end_report_gnb(r,t)) ==> event(begin_report_obu(r,t)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 52: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> event(end_report_gnb(reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then event end_report_gnb(reporter_2,target_3) may be executed at {43}.)
+
+Clause 53: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 54: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 57: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 65: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 88 rules (51 with conclusion selected). Queue: 6 rules.
+Starting query event(end_report_gnb(r,t)) ==> event(begin_report_obu(r,t))
+goal reachable: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) -> event(end_report_gnb(derive_pid(KAMF[],rand_2,sn_2),target_3))
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+RESULT event(end_report_gnb(r,t)) ==> event(begin_report_obu(r,t)) is true.
+-- Query event(end_revoke_etmu(r,t)) ==> event(begin_report_obu(r,t)) in process 1.
+Translating the process into Horn clauses...
+Initial clauses:
+Clause 0: attacker(sign(m,sk)) && attacker(pk(sk)) -> attacker(m)
+(The attacker applies function verify.)
+
+Clause 1: attacker(v) -> attacker(ts_to_bits(v))
+(The attacker applies function ts_to_bits.)
+
+Clause 2: attacker(true)
+(The attacker applies function true.)
+
+Clause 3: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker(triple(v,v_1,v_2))
+(The attacker applies function triple.)
+
+Clause 4: attacker(v) && attacker(v_1) -> attacker(sign(v,v_1))
+(The attacker applies function sign.)
+
+Clause 5: attacker(v) -> attacker(seq_to_bits(v))
+(The attacker applies function seq_to_bits.)
+
+Clause 6: attacker(v) && attacker(v_1) -> attacker(senc(v,v_1))
+(The attacker applies function senc.)
+
+Clause 7: attacker(senc(m,k)) && attacker(k) -> attacker(m)
+(The attacker applies function sdec.)
+
+Clause 8: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker(quad(v,v_1,v_2,v_3))
+(The attacker applies function quad.)
+
+Clause 9: attacker(v) -> attacker(pkey_to_bits(v))
+(The attacker applies function pkey_to_bits.)
+
+Clause 10: attacker(v) -> attacker(pk(v))
+(The attacker applies function pk.)
+
+Clause 11: attacker(v) -> attacker(pid_to_bits(v))
+(The attacker applies function pid_to_bits.)
+
+Clause 12: attacker(v) && attacker(v_1) -> attacker(pair(v,v_1))
+(The attacker applies function pair.)
+
+Clause 13: attacker(v) && attacker(v_1) -> attacker(hmac(v,v_1))
+(The attacker applies function hmac.)
+
+Clause 14: attacker(false)
+(The attacker applies function false.)
+
+Clause 15: attacker(v) && attacker(v_1) -> attacker(credential(v,v_1))
+(The attacker applies function credential.)
+
+Clause 16: attacker(0)
+(The attacker applies function 0.)
+
+Clause 17: attacker(v) -> attacker(v + 1)
+(The attacker applies function +.)
+
+Clause 18: attacker(v + 1) -> attacker(v)
+(The attacker applies function - 1.)
+
+Clause 19: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) && attacker(v_4) -> attacker((v,v_1,v_2,v_3,v_4))
+(The attacker applies function 5-tuple.)
+
+Clause 20: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v)
+(The attacker applies function 1-proj-5-tuple.)
+
+Clause 21: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_1)
+(The attacker applies function 2-proj-5-tuple.)
+
+Clause 22: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_2)
+(The attacker applies function 3-proj-5-tuple.)
+
+Clause 23: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_3)
+(The attacker applies function 4-proj-5-tuple.)
+
+Clause 24: attacker((v,v_1,v_2,v_3,v_4)) -> attacker(v_4)
+(The attacker applies function 5-proj-5-tuple.)
+
+Clause 25: attacker(v) && attacker(v_1) && attacker(v_2) -> attacker((v,v_1,v_2))
+(The attacker applies function 3-tuple.)
+
+Clause 26: attacker((v,v_1,v_2)) -> attacker(v)
+(The attacker applies function 1-proj-3-tuple.)
+
+Clause 27: attacker((v,v_1,v_2)) -> attacker(v_1)
+(The attacker applies function 2-proj-3-tuple.)
+
+Clause 28: attacker((v,v_1,v_2)) -> attacker(v_2)
+(The attacker applies function 3-proj-3-tuple.)
+
+Clause 29: attacker(v) && attacker(v_1) -> attacker((v,v_1))
+(The attacker applies function 2-tuple.)
+
+Clause 30: attacker((v,v_1)) -> attacker(v)
+(The attacker applies function 1-proj-2-tuple.)
+
+Clause 31: attacker((v,v_1)) -> attacker(v_1)
+(The attacker applies function 2-proj-2-tuple.)
+
+Clause 32: attacker(v) && attacker(v_1) && attacker(v_2) && attacker(v_3) -> attacker((v,v_1,v_2,v_3))
+(The attacker applies function 4-tuple.)
+
+Clause 33: attacker((v,v_1,v_2,v_3)) -> attacker(v)
+(The attacker applies function 1-proj-4-tuple.)
+
+Clause 34: attacker((v,v_1,v_2,v_3)) -> attacker(v_1)
+(The attacker applies function 2-proj-4-tuple.)
+
+Clause 35: attacker((v,v_1,v_2,v_3)) -> attacker(v_2)
+(The attacker applies function 3-proj-4-tuple.)
+
+Clause 36: attacker((v,v_1,v_2,v_3)) -> attacker(v_3)
+(The attacker applies function 4-proj-4-tuple.)
+
+Clause 37: mess(v,v_1) && attacker(v) -> attacker(v_1)
+(The attacker can listen on all channels it has.)
+
+Clause 38: attacker(v) && attacker(v_1) -> mess(v,v_1)
+(The attacker can send messages it has on all channels it has.)
+
+Clause 39: attacker(fail-any_type)
+(Initial knowledge of the attacker.)
+
+Clause 40: attacker(v2i_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 41: attacker(supi_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 42: attacker(revoke_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 43: attacker(report_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 44: attacker(pqseed_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 45: attacker(phase3_tag[])
+(Initial knowledge of the attacker.)
+
+Clause 46: attacker(c[])
+(Initial knowledge of the attacker.)
+
+Clause 47: equal(v,v)
+(Definition of equal.)
+
+Clause 48: attacker(new-name_1)
+(The attacker can create new names.)
+Abbreviations:
+new-name_1 = new-name[!att = v]
+
+Clause 49: attacker(gpk_1) -> attacker(sign(pkey_to_bits(gpk_1),sk_etmu[]))
+(If the message gpk_1 is received from the attacker at input {2},
+then the message sign(pkey_to_bits(gpk_1),sk_etmu[]) may be sent to the attacker at output {4}.)
+
+Clause 50: attacker(pk(sk_gnb[]))
+(The message pk(sk_gnb[]) may be sent to the attacker at output {6}.)
+
+Clause 51: attacker(sn_2) && attacker(rand_2) && attacker(derive_pid(KAMF[],rand_2,sn_2)) && attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk))) -> attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])))
+(If the message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk),pk(sk)) is received from the attacker at input {11},
+the message derive_pid(KAMF[],rand_2,sn_2) is received from the attacker at input {13},
+the message rand_2 is received from the attacker at input {14},
+the message sn_2 is received from the attacker at input {15},
+then the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk)),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) may be sent to the attacker at output {22}.)
+
+Clause 52: attacker(target_3) && attacker(reporter_2) && attacker((triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk))) -> attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3))
+(If the message (triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk),credential(reporter_2,pk(sk)),sign(credential(reporter_2,pk(sk)),sk_gnb[]),pk(sk)) is received from the attacker at input {36},
+the message reporter_2 is received from the attacker at input {38},
+the message target_3 is received from the attacker at input {39},
+then the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) may be sent to the attacker at output {45}.)
+
+Clause 53: attacker((triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3)) -> event(end_revoke_etmu(reporter_2,target_3))
+(If the message (triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sign(triple(revoke_tag[],pid_to_bits(reporter_2),pid_to_bits(target_3)),sk_gnb[]),reporter_2,target_3) is received from the attacker at input {47},
+then event end_revoke_etmu(reporter_2,target_3) may be executed at {50}.)
+
+Clause 54: attacker((quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])))
+(The message (quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sign(quad(v2i_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),rand_2,sn_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {60}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 55: attacker(derive_pid(KAMF[],rand_2,sn_2))
+(The message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {61}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 56: attacker(rand_2)
+(The message rand_2 may be sent to the attacker at output {62}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+
+Clause 57: attacker(sn_2)
+(The message sn_2 may be sent to the attacker at output {63}.)
+Abbreviations:
+sn_2 = sn_1[!1 = @sid]
+
+Clause 58: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sign(quad(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pair(pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),eph_shared_2),sk_obu[]),pk(sk_obu[])) may be sent to the attacker at output {70}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 59: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {71}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 60: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {72}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+
+Clause 61: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(eph_shared_2)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message eph_shared_2 may be sent to the attacker at output {73}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 62: attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+then the message (payload_2,hmac(pair(pair(payload_2,pid_to_bits(derive_pid(KAMF[],rand_2,sn_2))),seq_to_bits(s_2)),derive_kmac(derive_v2v(eph_shared_2,derive_pid(KAMF[],rand_2,sn_2),derive_pid(KAMF[],rand_2,sn_2)),ts2_2)),s_2,ts2_2) may be sent to the attacker at output {81}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+payload_2 = payload_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+s_2 = s_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+eph_shared_2 = eph_shared_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+ts2_2 = ts2_1[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 63: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker((triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message (triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sign(triple(report_tag[],pid_to_bits(derive_pid(KAMF[],rand_2,sn_2)),pid_to_bits(target_3)),sk_obu[]),credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[]),pk(sk_obu[])) may be sent to the attacker at output {86}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 64: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(derive_pid(KAMF[],rand_2,sn_2))
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message derive_pid(KAMF[],rand_2,sn_2) may be sent to the attacker at output {87}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Clause 65: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) && attacker(senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[]))) -> attacker(target_3)
+(If the message senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])) is received from the attacker at input {64},
+event begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3) is executed at {85},
+then the message target_3 may be sent to the attacker at output {88}.)
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+
+Completing...
+200 rules inserted. Base: 87 rules (52 with conclusion selected). Queue: 1 rules.
+Starting query event(end_revoke_etmu(r,t)) ==> event(begin_report_obu(r,t))
+goal reachable: b-event(begin_report_obu(derive_pid(KAMF[],rand_2,sn_2),target_3)) -> event(end_revoke_etmu(derive_pid(KAMF[],rand_2,sn_2),target_3))
+Abbreviations:
+rand_2 = rand_1[!1 = @sid]
+sn_2 = sn_1[!1 = @sid]
+target_3 = target_2[x = senc(pair(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sign(credential(derive_pid(KAMF[],rand_2,sn_2),pk(sk_obu[])),sk_gnb[])),derive_v2i(KAMF[],pqseed_tag[])),!1 = @sid]
+RESULT event(end_revoke_etmu(r,t)) ==> event(begin_report_obu(r,t)) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query not attacker(KAMF[]) is true.
+
+Query event(end_phase1_gnb(gpk_1)) ==> event(begin_phase1_etmu(gpk_1)) is true.
+
+Query event(end_V2I_GNB(p)) ==> event(begin_V2I_OBU(p)) is true.
+
+Query event(end_FULL_accepted(a,b)) ==> event(begin_FULL_sent(a,b)) is true.
+
+Query event(end_BSM_accepted(a,b,s_2)) ==> event(begin_BSM_sent(a,b,s_2)) is true.
+
+Query event(end_report_gnb(r,t)) ==> event(begin_report_obu(r,t)) is true.
+
+Query event(end_revoke_etmu(r,t)) ==> event(begin_report_obu(r,t)) is true.
+
+--------------------------------------------------------------
+
+
+===== STDERR =====

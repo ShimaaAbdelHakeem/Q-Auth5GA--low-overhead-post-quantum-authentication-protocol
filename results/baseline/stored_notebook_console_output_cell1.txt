@@ -1,0 +1,50 @@
+======================================================================
+Benchmarking raw cryptographic operations on reference platform
+Intel Xeon Gold 6226R @ 2.90 GHz, Ubuntu 20.04, liboqs v0.8.0
+======================================================================
+
+[1/5] Benchmarking Dilithium3...
+  KeyGen: 0.0514 ms | Sign: 0.1265 ms | Verify: 0.1719 ms
+
+[2/5] Benchmarking Falcon-512...
+  KeyGen: 7.2222 ms | Sign: 0.2712 ms | Verify: 0.3252 ms
+
+[3/5] Benchmarking Kyber768...
+  KeyGen: 0.0178 ms | Encaps: 0.0229 ms | Decaps: 0.0218 ms
+
+[4/5] Benchmarking ECDSA P-256...
+  KeyGen: 0.0439 ms | Sign: 0.0327 ms | Verify: 0.0734 ms
+
+[5/5] Benchmarking HMAC-SHA256...
+  Gen: 0.0026 ms | Verify: 0.0050 ms
+
+======================================================================
+Average latency per authenticated BSM over 300 s session (600 BSMs)
+======================================================================
+Kim & Seo (2023)                    : 5.7076 ms
+Lonc et al. (2023) (real deployment) : 7.7984 ms
+Twardokus et al. (2024)             : 0.2712 ms
+Q-Auth5G (our protocol)             : 0.0081 ms
+
+======================================================================
+LaTeX table for manuscript:
+======================================================================
+\begin{table}[t]
+\centering
+\caption{Average latency per authenticated V2V message (BSM) over 300 s session (BSM interval 0.5 s)}
+\label{tab:fair_comparison}
+\begin{tabular}{l c}
+\hline
+Protocol & Avg latency per BSM (ms) \\
+\hline
+Kim & Seo (2023) & 5.7076 \\
+Lonc et al. (2023) (real deployment) & 7.7984 \\
+Twardokus et al. (2024) & 0.2712 \\
+Q-Auth5G (our protocol) & 0.0081 \\
+\hline
+\multicolumn{2}{l}{\footnotesize Measured on Intel Xeon Gold 6226R @ 2.90\,GHz, liboqs v0.8.0.} \\
+\multicolumn{2}{l}{\footnotesize Q-Auth5G includes one FULL beacon per session (0.33\,ms) plus HMAC per BSM.} \\
+\end{tabular}
+\end{table}
+
+Results saved to benchmark_results.json

@@ -1,0 +1,332 @@
+Saved: plots_phase4_refined/network_topology_start_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_final_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/mobility_TEST_SMALL_run1.png
+========================================================================================================================
+Scenario: TEST_SMALL | Run 1 | Runtime=3.28 s
+Reports=3 | gNB req=1 | revocations=1
+Attempts: {"REPLAY": 9}
+Protocol-detected events: {"REPLAY": 1}
+MDS-detected events: {}
+Detected events (unique protocol/MDS union): {"REPLAY": 1}
+Prevented events: {"REPLAY": 1}
+Successful events: {}
+Evidence: {"OLD_SEQUENCE": 7}
+Packet detection rates: {"REPLAY": 77.78}
+Packet prevention rates: {"REPLAY": 100.0}
+Packet success rates: {"REPLAY": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=94.97% | Legit BSM PDR=96.23% | Malicious BSM accept=0.00%
+========================================================================================================================
+Scenario: TEST_SMALL | Run 2 | Runtime=2.31 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {}
+Protocol-detected events: {}
+MDS-detected events: {}
+Detected events (unique protocol/MDS union): {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Packet detection rates: {}
+Packet prevention rates: {}
+Packet success rates: {}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=98.74% | Legit BSM PDR=99.26% | Malicious BSM accept=0.00%
+========================================================================================================================
+Scenario: TEST_SMALL | Run 3 | Runtime=1.98 s
+Reports=4 | gNB req=0 | revocations=0
+Attempts: {"REPLAY": 7}
+Protocol-detected events: {"REPLAY": 1}
+MDS-detected events: {}
+Detected events (unique protocol/MDS union): {"REPLAY": 1}
+Prevented events: {"REPLAY": 1}
+Successful events: {}
+Evidence: {"OLD_SEQUENCE": 7}
+Packet detection rates: {"REPLAY": 100.0}
+Packet prevention rates: {"REPLAY": 100.0}
+Packet success rates: {"REPLAY": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=98.59% | Legit BSM PDR=99.07% | Malicious BSM accept=0.00%
+
+########################################################################################################################
+3-RUN AGGREGATE SUMMARY | Scenario: TEST_SMALL | Runs: 3
+Attempts: {"REPLAY": 16}
+Protocol-detected events: {"REPLAY": 2}
+MDS-detected events: {}
+Detected events (unique protocol/MDS union): {"REPLAY": 2}
+Prevented events: {"REPLAY": 2}
+Successful events: {}
+Evidence: {"OLD_SEQUENCE": 14}
+Packet detection rates: {"REPLAY": 87.5}
+Packet prevention rates: {"REPLAY": 100.0}
+Packet success rates: {"REPLAY": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Aggregate legit Beacon PDR=97.43% | Avg legit BSM PDR=98.19% | Avg malicious BSM accept=0.00%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_mid_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_final_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/mobility_URBAN_CONGESTED_run1.png
+========================================================================================================================
+Scenario: URBAN_CONGESTED | Run 1 | Runtime=97.11 s
+Reports=35 | gNB req=1 | revocations=1
+Attempts: {"COORDINATED_BURST": 15, "DOS": 30, "IMPERSONATION": 4, "JAMMING": 13, "MALWARE": 5, "REPLAY": 13, "SYBIL": 10, "TAMPERING": 4}
+Protocol-detected events: {"COORDINATED_BURST": 2, "DOS": 2, "IMPERSONATION": 1, "REPLAY": 2, "SYBIL": 1}
+MDS-detected events: {"COORDINATED_BURST": 2, "MALWARE": 1, "TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 2, "DOS": 2, "IMPERSONATION": 1, "MALWARE": 1, "REPLAY": 2, "SYBIL": 1, "TAMPERING": 1}
+Prevented events: {"COORDINATED_BURST": 2, "DOS": 2, "IMPERSONATION": 1, "MALWARE": 1, "REPLAY": 2, "SYBIL": 1, "TAMPERING": 1}
+Successful events: {"JAMMING": 2}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 5, "IMPOSSIBLE_SPEED": 5, "NO_SESSION": 33, "OLD_SEQUENCE": 48, "POSITION_INCONSISTENT": 5, "SENSOR_CONFLICT": 5, "STALE_TIMESTAMP": 1}
+Packet detection rates: {"COORDINATED_BURST": 62.78, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 42.86, "REPLAY": 75.0, "SYBIL": 100.0, "TAMPERING": 50.0}
+Packet prevention rates: {"COORDINATED_BURST": 93.89, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 57.14, "REPLAY": 83.33, "SYBIL": 100.0, "TAMPERING": 50.0}
+Packet success rates: {"COORDINATED_BURST": 4.44, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 0.0, "REPLAY": 16.67, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 13, "JAMMING_successful_events": 2}
+Legit Beacon PDR=96.04% | Legit BSM PDR=97.72% | Malicious BSM accept=8.40%
+========================================================================================================================
+Scenario: URBAN_CONGESTED | Run 2 | Runtime=88.81 s
+Reports=33 | gNB req=0 | revocations=0
+Attempts: {"COORDINATED_BURST": 5, "DOS": 12, "IMPERSONATION": 6, "JAMMING": 28, "MALWARE": 5, "MITM": 8, "REPLAY": 16, "SYBIL": 6, "TAMPERING": 20}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 2, "REPLAY": 1, "SYBIL": 1}
+MDS-detected events: {"MALWARE": 1, "TAMPERING": 3}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 2, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 3}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 2, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 3}
+Successful events: {"JAMMING": 2}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 7, "IMPOSSIBLE_SPEED": 8, "INVALID_MAC": 3, "NO_SESSION": 24, "OLD_SEQUENCE": 34, "POSITION_INCONSISTENT": 8, "SENSOR_CONFLICT": 3, "STALE_TIMESTAMP": 2}
+Packet detection rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 12.5, "MITM": 100.0, "REPLAY": 75.0, "SYBIL": 100.0, "TAMPERING": 30.0}
+Packet prevention rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 75.0, "MITM": 100.0, "REPLAY": 81.25, "SYBIL": 100.0, "TAMPERING": 65.0}
+Packet success rates: {"COORDINATED_BURST": 8.33, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 12.5, "MITM": 0.0, "REPLAY": 18.75, "SYBIL": 0.0, "TAMPERING": 5.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 28, "JAMMING_successful_events": 2}
+Legit Beacon PDR=96.64% | Legit BSM PDR=98.16% | Malicious BSM accept=9.48%
+========================================================================================================================
+Scenario: URBAN_CONGESTED | Run 3 | Runtime=80.69 s
+Reports=32 | gNB req=2 | revocations=2
+Attempts: {"COORDINATED_BURST": 9, "DOS": 10, "IMPERSONATION": 9, "JAMMING": 7, "MALWARE": 12, "MITM": 5, "REPLAY": 28, "SYBIL": 6, "TAMPERING": 7}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 2, "SYBIL": 1}
+MDS-detected events: {"MALWARE": 1, "TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 1, "REPLAY": 2, "SYBIL": 1, "TAMPERING": 1}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 1, "REPLAY": 2, "SYBIL": 1, "TAMPERING": 1}
+Successful events: {"JAMMING": 1}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 7, "IMPOSSIBLE_SPEED": 6, "INVALID_MAC": 3, "NO_SESSION": 26, "OLD_SEQUENCE": 32, "POSITION_INCONSISTENT": 6, "STALE_TIMESTAMP": 1}
+Packet detection rates: {"COORDINATED_BURST": 72.22, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 25.0, "MITM": 100.0, "REPLAY": 46.43, "SYBIL": 94.44, "TAMPERING": 57.14}
+Packet prevention rates: {"COORDINATED_BURST": 92.59, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 66.67, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 42.86}
+Packet success rates: {"COORDINATED_BURST": 7.41, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 8.33, "MITM": 0.0, "REPLAY": 0.0, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 7, "JAMMING_successful_events": 1}
+Legit Beacon PDR=95.17% | Legit BSM PDR=97.14% | Malicious BSM accept=7.12%
+
+########################################################################################################################
+3-RUN AGGREGATE SUMMARY | Scenario: URBAN_CONGESTED | Runs: 3
+Attempts: {"COORDINATED_BURST": 29, "DOS": 52, "IMPERSONATION": 19, "JAMMING": 48, "MALWARE": 22, "MITM": 13, "REPLAY": 57, "SYBIL": 22, "TAMPERING": 31}
+Protocol-detected events: {"COORDINATED_BURST": 4, "DOS": 4, "IMPERSONATION": 3, "MITM": 3, "REPLAY": 5, "SYBIL": 3}
+MDS-detected events: {"COORDINATED_BURST": 2, "MALWARE": 3, "TAMPERING": 5}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 4, "DOS": 4, "IMPERSONATION": 3, "MALWARE": 3, "MITM": 3, "REPLAY": 5, "SYBIL": 3, "TAMPERING": 5}
+Prevented events: {"COORDINATED_BURST": 4, "DOS": 4, "IMPERSONATION": 3, "MALWARE": 3, "MITM": 3, "REPLAY": 5, "SYBIL": 3, "TAMPERING": 5}
+Successful events: {"JAMMING": 5}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 19, "IMPOSSIBLE_SPEED": 19, "INVALID_MAC": 6, "NO_SESSION": 83, "OLD_SEQUENCE": 114, "POSITION_INCONSISTENT": 19, "SENSOR_CONFLICT": 8, "STALE_TIMESTAMP": 4}
+Packet detection rates: {"COORDINATED_BURST": 70.69, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 25.93, "MITM": 100.0, "REPLAY": 60.71, "SYBIL": 98.48, "TAMPERING": 38.71}
+Packet prevention rates: {"COORDINATED_BURST": 93.1, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 66.67, "MITM": 100.0, "REPLAY": 91.07, "SYBIL": 100.0, "TAMPERING": 58.06}
+Packet success rates: {"COORDINATED_BURST": 6.03, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 7.41, "MITM": 0.0, "REPLAY": 8.93, "SYBIL": 0.0, "TAMPERING": 3.23}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 48, "JAMMING_successful_events": 5}
+Aggregate legit Beacon PDR=95.95% | Avg legit BSM PDR=97.67% | Avg malicious BSM accept=8.33%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_mid_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_final_HIGHWAY_run1.png
+Saved: plots_phase4_refined/mobility_HIGHWAY_run1.png
+========================================================================================================================
+Scenario: HIGHWAY | Run 1 | Runtime=87.64 s
+Reports=92 | gNB req=2 | revocations=2
+Attempts: {"COORDINATED_BURST": 4, "DOS": 11, "IMPERSONATION": 10, "MALWARE": 4, "MITM": 4, "REPLAY": 14, "SYBIL": 5, "TAMPERING": 15}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1}
+MDS-detected events: {"MALWARE": 1, "TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 1}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 1}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 6, "IMPOSSIBLE_SPEED": 71, "INVALID_MAC": 4, "NO_SESSION": 25, "OLD_SEQUENCE": 28, "POSITION_INCONSISTENT": 69, "SENSOR_CONFLICT": 4}
+Packet detection rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 25.0, "MITM": 100.0, "REPLAY": 85.71, "SYBIL": 100.0, "TAMPERING": 26.67}
+Packet prevention rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 75.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 73.33}
+Packet success rates: {"COORDINATED_BURST": 8.33, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 0.0, "MITM": 0.0, "REPLAY": 0.0, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=96.47% | Legit BSM PDR=97.17% | Malicious BSM accept=7.58%
+========================================================================================================================
+Scenario: HIGHWAY | Run 2 | Runtime=82.66 s
+Reports=84 | gNB req=2 | revocations=2
+Attempts: {"COORDINATED_BURST": 6, "DOS": 13, "IMPERSONATION": 12, "MITM": 1, "REPLAY": 7, "SYBIL": 7, "TAMPERING": 9}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1}
+MDS-detected events: {"COORDINATED_BURST": 1, "TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 1}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 1}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 3, "IMPOSSIBLE_SPEED": 65, "NO_SESSION": 33, "OLD_SEQUENCE": 27, "POSITION_INCONSISTENT": 65, "SENSOR_CONFLICT": 5}
+Packet detection rates: {"COORDINATED_BURST": 94.44, "DOS": 87.5, "IMPERSONATION": 100.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 33.33}
+Packet prevention rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 66.67}
+Packet success rates: {"COORDINATED_BURST": 5.56, "DOS": 12.5, "IMPERSONATION": 0.0, "MITM": 0.0, "REPLAY": 0.0, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=97.01% | Legit BSM PDR=97.73% | Malicious BSM accept=7.52%
+========================================================================================================================
+Scenario: HIGHWAY | Run 3 | Runtime=85.21 s
+Reports=94 | gNB req=0 | revocations=0
+Attempts: {"COORDINATED_BURST": 6, "DOS": 16, "IMPERSONATION": 9, "MITM": 4, "REPLAY": 12, "SYBIL": 13, "TAMPERING": 16}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1}
+MDS-detected events: {"COORDINATED_BURST": 1, "TAMPERING": 2}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 2}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 1, "SYBIL": 1, "TAMPERING": 2}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 5, "IMPOSSIBLE_SPEED": 68, "INVALID_MAC": 2, "NO_SESSION": 48, "OLD_SEQUENCE": 35, "POSITION_INCONSISTENT": 68, "SENSOR_CONFLICT": 5}
+Packet detection rates: {"COORDINATED_BURST": 77.78, "DOS": 87.5, "IMPERSONATION": 100.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 31.25}
+Packet prevention rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 68.75}
+Packet success rates: {"COORDINATED_BURST": 6.94, "DOS": 12.5, "IMPERSONATION": 0.0, "MITM": 0.0, "REPLAY": 0.0, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=97.81% | Legit BSM PDR=98.57% | Malicious BSM accept=7.50%
+
+########################################################################################################################
+3-RUN AGGREGATE SUMMARY | Scenario: HIGHWAY | Runs: 3
+Attempts: {"COORDINATED_BURST": 16, "DOS": 40, "IMPERSONATION": 31, "MALWARE": 4, "MITM": 9, "REPLAY": 33, "SYBIL": 25, "TAMPERING": 40}
+Protocol-detected events: {"COORDINATED_BURST": 3, "DOS": 3, "IMPERSONATION": 3, "MITM": 3, "REPLAY": 3, "SYBIL": 3}
+MDS-detected events: {"COORDINATED_BURST": 2, "MALWARE": 1, "TAMPERING": 4}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 3, "DOS": 3, "IMPERSONATION": 3, "MALWARE": 1, "MITM": 3, "REPLAY": 3, "SYBIL": 3, "TAMPERING": 4}
+Prevented events: {"COORDINATED_BURST": 3, "DOS": 3, "IMPERSONATION": 3, "MALWARE": 1, "MITM": 3, "REPLAY": 3, "SYBIL": 3, "TAMPERING": 4}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 14, "IMPOSSIBLE_SPEED": 204, "INVALID_MAC": 6, "NO_SESSION": 106, "OLD_SEQUENCE": 90, "POSITION_INCONSISTENT": 202, "SENSOR_CONFLICT": 14}
+Packet detection rates: {"COORDINATED_BURST": 87.5, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 25.0, "MITM": 100.0, "REPLAY": 93.94, "SYBIL": 100.0, "TAMPERING": 30.0}
+Packet prevention rates: {"COORDINATED_BURST": 91.67, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 75.0, "MITM": 100.0, "REPLAY": 100.0, "SYBIL": 100.0, "TAMPERING": 70.0}
+Packet success rates: {"COORDINATED_BURST": 6.77, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 0.0, "MITM": 0.0, "REPLAY": 0.0, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Aggregate legit Beacon PDR=97.09% | Avg legit BSM PDR=97.82% | Avg malicious BSM accept=7.53%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_final_RURAL_run1.png
+Saved: plots_phase4_refined/mobility_RURAL_run1.png
+========================================================================================================================
+Scenario: RURAL | Run 1 | Runtime=8.52 s
+Reports=1 | gNB req=0 | revocations=0
+Attempts: {"TAMPERING": 1}
+Protocol-detected events: {}
+MDS-detected events: {"TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"TAMPERING": 1}
+Prevented events: {"TAMPERING": 1}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 1, "IMPOSSIBLE_SPEED": 1, "POSITION_INCONSISTENT": 1, "SENSOR_CONFLICT": 1}
+Packet detection rates: {"TAMPERING": 100.0}
+Packet prevention rates: {"TAMPERING": 0.0}
+Packet success rates: {"TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=98.39% | Legit BSM PDR=99.16% | Malicious BSM accept=0.00%
+========================================================================================================================
+Scenario: RURAL | Run 2 | Runtime=7.00 s
+Reports=2 | gNB req=0 | revocations=0
+Attempts: {"REPLAY": 5, "TAMPERING": 1}
+Protocol-detected events: {"REPLAY": 2}
+MDS-detected events: {"TAMPERING": 1}
+Detected events (unique protocol/MDS union): {"REPLAY": 2, "TAMPERING": 1}
+Prevented events: {"REPLAY": 2, "TAMPERING": 1}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_SPEED": 1, "OLD_SEQUENCE": 5, "POSITION_INCONSISTENT": 1}
+Packet detection rates: {"REPLAY": 100.0, "TAMPERING": 100.0}
+Packet prevention rates: {"REPLAY": 100.0, "TAMPERING": 0.0}
+Packet success rates: {"REPLAY": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=98.53% | Legit BSM PDR=98.95% | Malicious BSM accept=0.00%
+========================================================================================================================
+Scenario: RURAL | Run 3 | Runtime=6.07 s
+Reports=3 | gNB req=0 | revocations=0
+Attempts: {"REPLAY": 8}
+Protocol-detected events: {"REPLAY": 1}
+MDS-detected events: {}
+Detected events (unique protocol/MDS union): {"REPLAY": 1}
+Prevented events: {"REPLAY": 1}
+Successful events: {}
+Evidence: {"OLD_SEQUENCE": 7}
+Packet detection rates: {"REPLAY": 87.5}
+Packet prevention rates: {"REPLAY": 87.5}
+Packet success rates: {"REPLAY": 12.5}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Legit Beacon PDR=98.47% | Legit BSM PDR=99.24% | Malicious BSM accept=12.50%
+
+########################################################################################################################
+3-RUN AGGREGATE SUMMARY | Scenario: RURAL | Runs: 3
+Attempts: {"REPLAY": 13, "TAMPERING": 2}
+Protocol-detected events: {"REPLAY": 3}
+MDS-detected events: {"TAMPERING": 2}
+Detected events (unique protocol/MDS union): {"REPLAY": 3, "TAMPERING": 2}
+Prevented events: {"REPLAY": 3, "TAMPERING": 2}
+Successful events: {}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 1, "IMPOSSIBLE_SPEED": 2, "OLD_SEQUENCE": 12, "POSITION_INCONSISTENT": 2, "SENSOR_CONFLICT": 1}
+Packet detection rates: {"REPLAY": 92.31, "TAMPERING": 100.0}
+Packet prevention rates: {"REPLAY": 92.31, "TAMPERING": 0.0}
+Packet success rates: {"REPLAY": 7.69, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 0, "JAMMING_attempts": 0, "JAMMING_successful_events": 0}
+Aggregate legit Beacon PDR=98.46% | Avg legit BSM PDR=99.12% | Avg malicious BSM accept=4.17%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_mid_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_final_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/mobility_CITY_CENTER_run1.png
+========================================================================================================================
+Scenario: CITY_CENTER | Run 1 | Runtime=263.47 s
+Reports=93 | gNB req=3 | revocations=3
+Attempts: {"COORDINATED_BURST": 25, "DOS": 56, "EAVESDROPPING": 11, "IMPERSONATION": 36, "JAMMING": 51, "MALWARE": 40, "MITM": 18, "REPLAY": 99, "SYBIL": 48, "TAMPERING": 95}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MITM": 1, "REPLAY": 4, "SYBIL": 2}
+MDS-detected events: {"COORDINATED_BURST": 1, "MALWARE": 2, "TAMPERING": 3}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 1, "MALWARE": 2, "MITM": 1, "REPLAY": 4, "SYBIL": 2, "TAMPERING": 3}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 2, "IMPERSONATION": 1, "MALWARE": 2, "MITM": 1, "REPLAY": 4, "SYBIL": 2, "TAMPERING": 3}
+Successful events: {"JAMMING": 3}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 19, "IMPOSSIBLE_SPEED": 20, "INVALID_MAC": 1, "NO_SESSION": 170, "OLD_SEQUENCE": 96, "POSITION_INCONSISTENT": 20, "SENSOR_CONFLICT": 12}
+Packet detection rates: {"COORDINATED_BURST": 52.33, "DOS": 27.05, "IMPERSONATION": 87.88, "MALWARE": 12.07, "MITM": 27.78, "REPLAY": 59.38, "SYBIL": 97.92, "TAMPERING": 11.83}
+Packet prevention rates: {"COORDINATED_BURST": 95.0, "DOS": 96.14, "IMPERSONATION": 100.0, "MALWARE": 86.21, "MITM": 94.44, "REPLAY": 92.71, "SYBIL": 100.0, "TAMPERING": 86.02}
+Packet success rates: {"COORDINATED_BURST": 4.0, "DOS": 3.86, "IMPERSONATION": 0.0, "MALWARE": 1.72, "MITM": 5.56, "REPLAY": 7.29, "SYBIL": 0.0, "TAMPERING": 2.15}
+Channel/passive summary: {"EAVESDROPPING_attempts": 11, "JAMMING_attempts": 51, "JAMMING_successful_events": 3}
+Legit Beacon PDR=95.14% | Legit BSM PDR=95.51% | Malicious BSM accept=3.38%
+========================================================================================================================
+Scenario: CITY_CENTER | Run 2 | Runtime=248.86 s
+Reports=97 | gNB req=0 | revocations=0
+Attempts: {"COORDINATED_BURST": 25, "DOS": 93, "EAVESDROPPING": 8, "IMPERSONATION": 43, "JAMMING": 20, "MALWARE": 44, "MITM": 11, "REPLAY": 59, "SYBIL": 55, "TAMPERING": 39}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 4, "IMPERSONATION": 2, "MITM": 1, "REPLAY": 2, "SYBIL": 2}
+MDS-detected events: {"COORDINATED_BURST": 1, "MALWARE": 2, "TAMPERING": 3}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 4, "IMPERSONATION": 2, "MALWARE": 2, "MITM": 1, "REPLAY": 2, "SYBIL": 2, "TAMPERING": 3}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 4, "IMPERSONATION": 2, "MALWARE": 2, "MITM": 1, "REPLAY": 2, "SYBIL": 2, "TAMPERING": 3}
+Successful events: {"JAMMING": 1}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 16, "IMPOSSIBLE_SPEED": 17, "INVALID_MAC": 6, "NO_SESSION": 196, "OLD_SEQUENCE": 144, "POSITION_INCONSISTENT": 17, "SENSOR_CONFLICT": 7}
+Packet detection rates: {"COORDINATED_BURST": 30.67, "DOS": 78.75, "IMPERSONATION": 93.02, "MALWARE": 11.48, "MITM": 100.0, "REPLAY": 79.66, "SYBIL": 98.11, "TAMPERING": 23.08}
+Packet prevention rates: {"COORDINATED_BURST": 96.33, "DOS": 88.75, "IMPERSONATION": 100.0, "MALWARE": 88.52, "MITM": 100.0, "REPLAY": 86.44, "SYBIL": 100.0, "TAMPERING": 74.36}
+Packet success rates: {"COORDINATED_BURST": 2.33, "DOS": 11.25, "IMPERSONATION": 0.0, "MALWARE": 0.0, "MITM": 0.0, "REPLAY": 13.56, "SYBIL": 0.0, "TAMPERING": 2.56}
+Channel/passive summary: {"EAVESDROPPING_attempts": 8, "JAMMING_attempts": 20, "JAMMING_successful_events": 1}
+Legit Beacon PDR=96.02% | Legit BSM PDR=96.76% | Malicious BSM accept=6.97%
+========================================================================================================================
+Scenario: CITY_CENTER | Run 3 | Runtime=261.16 s
+Reports=80 | gNB req=3 | revocations=3
+Attempts: {"COORDINATED_BURST": 23, "DOS": 27, "EAVESDROPPING": 17, "IMPERSONATION": 45, "JAMMING": 48, "MALWARE": 43, "MITM": 47, "REPLAY": 80, "SYBIL": 46, "TAMPERING": 73}
+Protocol-detected events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 2, "MITM": 3, "REPLAY": 3, "SYBIL": 2}
+MDS-detected events: {"COORDINATED_BURST": 1, "MALWARE": 2, "TAMPERING": 2}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 2, "MALWARE": 2, "MITM": 3, "REPLAY": 3, "SYBIL": 2, "TAMPERING": 2}
+Prevented events: {"COORDINATED_BURST": 1, "DOS": 1, "IMPERSONATION": 2, "MALWARE": 2, "MITM": 3, "REPLAY": 3, "SYBIL": 2, "TAMPERING": 2}
+Successful events: {"JAMMING": 2}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 18, "IMPOSSIBLE_SPEED": 18, "INVALID_MAC": 23, "NO_SESSION": 122, "OLD_SEQUENCE": 121, "POSITION_INCONSISTENT": 18, "SENSOR_CONFLICT": 5, "STALE_TIMESTAMP": 2}
+Packet detection rates: {"COORDINATED_BURST": 12.88, "DOS": 87.5, "IMPERSONATION": 97.78, "MALWARE": 12.5, "MITM": 80.85, "REPLAY": 91.25, "SYBIL": 95.65, "TAMPERING": 13.7}
+Packet prevention rates: {"COORDINATED_BURST": 98.48, "DOS": 87.5, "IMPERSONATION": 100.0, "MALWARE": 85.71, "MITM": 97.87, "REPLAY": 97.5, "SYBIL": 100.0, "TAMPERING": 86.3}
+Packet success rates: {"COORDINATED_BURST": 1.14, "DOS": 12.5, "IMPERSONATION": 0.0, "MALWARE": 1.79, "MITM": 2.13, "REPLAY": 2.5, "SYBIL": 0.0, "TAMPERING": 0.0}
+Channel/passive summary: {"EAVESDROPPING_attempts": 17, "JAMMING_attempts": 48, "JAMMING_successful_events": 2}
+Legit Beacon PDR=96.08% | Legit BSM PDR=96.85% | Malicious BSM accept=3.70%
+
+########################################################################################################################
+3-RUN AGGREGATE SUMMARY | Scenario: CITY_CENTER | Runs: 3
+Attempts: {"COORDINATED_BURST": 73, "DOS": 176, "EAVESDROPPING": 36, "IMPERSONATION": 124, "JAMMING": 119, "MALWARE": 127, "MITM": 76, "REPLAY": 238, "SYBIL": 149, "TAMPERING": 207}
+Protocol-detected events: {"COORDINATED_BURST": 3, "DOS": 6, "IMPERSONATION": 5, "MITM": 5, "REPLAY": 9, "SYBIL": 6}
+MDS-detected events: {"COORDINATED_BURST": 3, "MALWARE": 6, "TAMPERING": 8}
+Detected events (unique protocol/MDS union): {"COORDINATED_BURST": 3, "DOS": 6, "IMPERSONATION": 5, "MALWARE": 6, "MITM": 5, "REPLAY": 9, "SYBIL": 6, "TAMPERING": 8}
+Prevented events: {"COORDINATED_BURST": 3, "DOS": 7, "IMPERSONATION": 5, "MALWARE": 6, "MITM": 5, "REPLAY": 9, "SYBIL": 6, "TAMPERING": 8}
+Successful events: {"JAMMING": 6}
+Evidence: {"IMPOSSIBLE_ACCELERATION": 53, "IMPOSSIBLE_SPEED": 55, "INVALID_MAC": 30, "NO_SESSION": 488, "OLD_SEQUENCE": 361, "POSITION_INCONSISTENT": 55, "SENSOR_CONFLICT": 24, "STALE_TIMESTAMP": 2}
+Packet detection rates: {"COORDINATED_BURST": 32.75, "DOS": 63.59, "IMPERSONATION": 93.39, "MALWARE": 12.0, "MITM": 71.05, "REPLAY": 75.32, "SYBIL": 97.28, "TAMPERING": 14.63}
+Packet prevention rates: {"COORDINATED_BURST": 96.53, "DOS": 90.92, "IMPERSONATION": 100.0, "MALWARE": 86.86, "MITM": 97.37, "REPLAY": 92.77, "SYBIL": 100.0, "TAMPERING": 83.9}
+Packet success rates: {"COORDINATED_BURST": 2.55, "DOS": 9.08, "IMPERSONATION": 0.0, "MALWARE": 1.14, "MITM": 2.63, "REPLAY": 7.23, "SYBIL": 0.0, "TAMPERING": 1.46}
+Channel/passive summary: {"EAVESDROPPING_attempts": 36, "JAMMING_attempts": 119, "JAMMING_successful_events": 6}
+Aggregate legit Beacon PDR=95.75% | Avg legit BSM PDR=96.38% | Avg malicious BSM accept=4.68%
+########################################################################################################################
+
+Saved:
+  results_phase4_refined/qauth5g_v2_refined_runs.csv
+  results_phase4_refined/qauth5g_v2_refined_runs.json
+  results_phase4_refined/qauth5g_v2_refined_averages.csv
+  results_phase4_refined/qauth5g_v2_refined_averages.json
+  plots in plots_phase4_refined/

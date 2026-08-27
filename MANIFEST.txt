@@ -1,0 +1,51 @@
+.gitignore
+CITATION.cff
+INSTALL.md
+README.md
+benchmarks/qauth5g_crypto_benchmark.py
+docs/EXPERIMENTS.md
+docs/FILE_PROVENANCE.md
+docs/REPRODUCIBILITY_NOTES.md
+experiments/qauth5g_attack_revision.py
+experiments/qauth5g_baseline.py
+experiments/qauth5g_emergency.py
+experiments/qauth5g_extra_attacks.py
+formal/README_V4_ORIGINAL.txt
+formal/qauth5g_proverif_output_20260418_174017.txt
+formal/qauth5g_security_full_v4.pv
+notebooks/provenance/5G-Q-Auth Plots .ipynb
+notebooks/provenance/Q-Auth5G — Phases 1–4 Integrated Simulator-short .ipynb
+notebooks/provenance/qauth-tuned-noattacks and prior work implementation .ipynb
+notebooks/provenance/qauth5g_attack_emergcney misbehviour implementation.ipynb
+paper/PAPER.md
+requirements-paper.txt
+requirements.txt
+results/README.md
+results/attacks/qauth5g_v2_refined_averages.csv
+results/attacks/qauth5g_v2_refined_averages.json
+results/attacks/qauth5g_v2_refined_runs.csv
+results/attacks/qauth5g_v2_refined_runs.json
+results/attacks/stored_notebook_console_output.txt
+results/baseline/qauth5g_tuned_no_attack_averages.csv
+results/baseline/qauth5g_tuned_no_attack_averages.json
+results/baseline/qauth5g_tuned_no_attack_config.json
+results/baseline/qauth5g_tuned_no_attack_runs.csv
+results/baseline/qauth5g_tuned_no_attack_runs.json
+results/baseline/stored_notebook_console_output_cell0.txt
+results/baseline/stored_notebook_console_output_cell1.txt
+results/emergency/qauth5g_emergency_averages.csv
+results/emergency/qauth5g_emergency_averages.json
+results/emergency/qauth5g_emergency_runs.csv
+results/emergency/qauth5g_emergency_runs.json
+results/emergency/stored_notebook_console_output.txt
+results/extra_attacks/qauth5g_extra_attacks_averages.csv
+results/extra_attacks/qauth5g_extra_attacks_averages.json
+results/extra_attacks/qauth5g_extra_attacks_runs.csv
+results/extra_attacks/qauth5g_extra_attacks_runs.json
+results/extra_attacks/stored_notebook_console_output.txt
+scripts/check_environment.py
+scripts/run_attacks.sh
+scripts/run_baseline.sh
+scripts/run_emergency.sh
+scripts/run_extra_attacks.sh
+scripts/run_proverif.sh

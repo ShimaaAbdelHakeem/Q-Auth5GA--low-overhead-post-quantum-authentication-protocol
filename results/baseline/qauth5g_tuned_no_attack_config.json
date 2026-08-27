@@ -1,0 +1,110 @@
+{
+  "SIG_ALG": "Dilithium3",
+  "KEM_ALG": "Kyber768",
+  "DEFAULT_SIM_TIME_S": 1200.0,
+  "DEFAULT_DT_S": 0.1,
+  "DEFAULT_RUNS_PER_SCENARIO": 3,
+  "FRESHNESS_MS": 10000,
+  "KMAC_WINDOW_S": 1.0,
+  "GNB_CERT_VALIDITY_S": 3600.0,
+  "OBU_CREDENTIAL_VALIDITY_S": 3600.0,
+  "SESSION_REUSE_S": 300.0,
+  "NEIGHBOR_STALE_S": 6.0,
+  "FULL_BEACON_COOLDOWN_S": 35.0,
+  "FULL_MAX_NEW_PAIRS_PER_EVENT": 4,
+  "MODEL_GNB_REG_MS": 0.086,
+  "MODEL_AKA_MS": 2.0,
+  "MODEL_OBU_REG_MS": 0.006,
+  "SCENARIO_CONFIGS": {
+    "TEST_SMALL": {
+      "num_obus": 10,
+      "num_gnbs": 2,
+      "area_size": [
+        1000.0,
+        1000.0
+      ],
+      "mobility_model": "urban_grid",
+      "max_speed_mps": 10.0,
+      "beacon_interval_s": 1.0,
+      "bsm_interval_s": 0.5,
+      "position_trigger_m": 6.0,
+      "v2v_range_m": 300.0,
+      "gnb_coverage_m": 300.0,
+      "lanes": 2,
+      "channel_base_success": 0.995,
+      "channel_congestion_scale": 0.0035
+    },
+    "URBAN_CONGESTED": {
+      "num_obus": 80,
+      "num_gnbs": 6,
+      "area_size": [
+        2000.0,
+        2000.0
+      ],
+      "mobility_model": "urban_grid",
+      "max_speed_mps": 15.0,
+      "beacon_interval_s": 1.0,
+      "bsm_interval_s": 0.5,
+      "position_trigger_m": 6.0,
+      "v2v_range_m": 340.0,
+      "gnb_coverage_m": 350.0,
+      "lanes": 2,
+      "channel_base_success": 0.993,
+      "channel_congestion_scale": 0.0045
+    },
+    "HIGHWAY": {
+      "num_obus": 60,
+      "num_gnbs": 8,
+      "area_size": [
+        8000.0,
+        24.0
+      ],
+      "mobility_model": "highway",
+      "max_speed_mps": 33.0,
+      "beacon_interval_s": 0.6,
+      "bsm_interval_s": 0.3,
+      "position_trigger_m": 10.0,
+      "v2v_range_m": 500.0,
+      "gnb_coverage_m": 700.0,
+      "lanes": 3,
+      "channel_base_success": 0.994,
+      "channel_congestion_scale": 0.003
+    },
+    "RURAL": {
+      "num_obus": 30,
+      "num_gnbs": 3,
+      "area_size": [
+        12000.0,
+        12000.0
+      ],
+      "mobility_model": "rural_clustered",
+      "max_speed_mps": 25.0,
+      "beacon_interval_s": 2.0,
+      "bsm_interval_s": 1.0,
+      "position_trigger_m": 15.0,
+      "v2v_range_m": 650.0,
+      "gnb_coverage_m": 900.0,
+      "lanes": 1,
+      "channel_base_success": 0.996,
+      "channel_congestion_scale": 0.002
+    },
+    "CITY_CENTER": {
+      "num_obus": 100,
+      "num_gnbs": 10,
+      "area_size": [
+        1200.0,
+        1200.0
+      ],
+      "mobility_model": "urban_dense",
+      "max_speed_mps": 12.0,
+      "beacon_interval_s": 0.8,
+      "bsm_interval_s": 0.2,
+      "position_trigger_m": 5.0,
+      "v2v_range_m": 300.0,
+      "gnb_coverage_m": 260.0,
+      "lanes": 2,
+      "channel_base_success": 0.991,
+      "channel_congestion_scale": 0.006
+    }
+  }
+}

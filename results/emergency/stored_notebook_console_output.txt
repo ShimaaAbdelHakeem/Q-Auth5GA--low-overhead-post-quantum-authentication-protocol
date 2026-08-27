@@ -1,0 +1,126 @@
+Saved: plots_phase4_refined/network_topology_start_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_final_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/mobility_TEST_SMALL_run1.png
+========================================================================================================================
+Emergency Scenario: TEST_SMALL | Run 1 | Runtime=3.21 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=20 | Raw alerts=0 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_TEST_SMALL_run2.png
+Saved: plots_phase4_refined/network_topology_mid_TEST_SMALL_run2.png
+Saved: plots_phase4_refined/network_topology_final_TEST_SMALL_run2.png
+Saved: plots_phase4_refined/mobility_TEST_SMALL_run2.png
+========================================================================================================================
+Emergency Scenario: TEST_SMALL | Run 2 | Runtime=3.68 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=20 | Raw alerts=0 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_TEST_SMALL_run3.png
+Saved: plots_phase4_refined/network_topology_mid_TEST_SMALL_run3.png
+Saved: plots_phase4_refined/network_topology_final_TEST_SMALL_run3.png
+Saved: plots_phase4_refined/mobility_TEST_SMALL_run3.png
+========================================================================================================================
+Emergency Scenario: TEST_SMALL | Run 3 | Runtime=3.15 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=20 | Raw alerts=1 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_mid_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_final_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/mobility_URBAN_CONGESTED_run1.png
+========================================================================================================================
+Emergency Scenario: URBAN_CONGESTED | Run 1 | Runtime=76.52 s
+FP=2 | FN=1 | Precision=0.846 | Recall=0.917 | F1=0.880
+Emergency events=40 | Raw alerts=6 | Suppressed=0 | Avg clearance=5.00s
+Saved: plots_phase4_refined/network_topology_start_URBAN_CONGESTED_run2.png
+Saved: plots_phase4_refined/network_topology_mid_URBAN_CONGESTED_run2.png
+Saved: plots_phase4_refined/network_topology_final_URBAN_CONGESTED_run2.png
+Saved: plots_phase4_refined/mobility_URBAN_CONGESTED_run2.png
+========================================================================================================================
+Emergency Scenario: URBAN_CONGESTED | Run 2 | Runtime=79.88 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=40 | Raw alerts=4 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_URBAN_CONGESTED_run3.png
+Saved: plots_phase4_refined/network_topology_mid_URBAN_CONGESTED_run3.png
+Saved: plots_phase4_refined/network_topology_final_URBAN_CONGESTED_run3.png
+Saved: plots_phase4_refined/mobility_URBAN_CONGESTED_run3.png
+========================================================================================================================
+Emergency Scenario: URBAN_CONGESTED | Run 3 | Runtime=76.01 s
+FP=3 | FN=0 | Precision=0.824 | Recall=1.000 | F1=0.903
+Emergency events=40 | Raw alerts=3 | Suppressed=1 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_mid_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_final_HIGHWAY_run1.png
+Saved: plots_phase4_refined/mobility_HIGHWAY_run1.png
+========================================================================================================================
+Emergency Scenario: HIGHWAY | Run 1 | Runtime=77.51 s
+FP=9 | FN=0 | Precision=0.400 | Recall=1.000 | F1=0.571
+Emergency events=40 | Raw alerts=33 | Suppressed=0 | Avg clearance=2.25s
+Saved: plots_phase4_refined/network_topology_start_HIGHWAY_run2.png
+Saved: plots_phase4_refined/network_topology_mid_HIGHWAY_run2.png
+Saved: plots_phase4_refined/network_topology_final_HIGHWAY_run2.png
+Saved: plots_phase4_refined/mobility_HIGHWAY_run2.png
+========================================================================================================================
+Emergency Scenario: HIGHWAY | Run 2 | Runtime=76.16 s
+FP=8 | FN=0 | Precision=0.467 | Recall=1.000 | F1=0.636
+Emergency events=40 | Raw alerts=26 | Suppressed=0 | Avg clearance=4.55s
+Saved: plots_phase4_refined/network_topology_start_HIGHWAY_run3.png
+Saved: plots_phase4_refined/network_topology_mid_HIGHWAY_run3.png
+Saved: plots_phase4_refined/network_topology_final_HIGHWAY_run3.png
+Saved: plots_phase4_refined/mobility_HIGHWAY_run3.png
+========================================================================================================================
+Emergency Scenario: HIGHWAY | Run 3 | Runtime=75.62 s
+FP=11 | FN=0 | Precision=0.353 | Recall=1.000 | F1=0.522
+Emergency events=40 | Raw alerts=33 | Suppressed=1 | Avg clearance=2.73s
+Saved: plots_phase4_refined/network_topology_start_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_final_RURAL_run1.png
+Saved: plots_phase4_refined/mobility_RURAL_run1.png
+========================================================================================================================
+Emergency Scenario: RURAL | Run 1 | Runtime=6.69 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=40 | Raw alerts=4 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_RURAL_run2.png
+Saved: plots_phase4_refined/network_topology_mid_RURAL_run2.png
+Saved: plots_phase4_refined/network_topology_final_RURAL_run2.png
+Saved: plots_phase4_refined/mobility_RURAL_run2.png
+========================================================================================================================
+Emergency Scenario: RURAL | Run 2 | Runtime=6.61 s
+FP=1 | FN=0 | Precision=0.750 | Recall=1.000 | F1=0.857
+Emergency events=40 | Raw alerts=2 | Suppressed=0 | Avg clearance=0.00s
+Saved: plots_phase4_refined/network_topology_start_RURAL_run3.png
+Saved: plots_phase4_refined/network_topology_mid_RURAL_run3.png
+Saved: plots_phase4_refined/network_topology_final_RURAL_run3.png
+Saved: plots_phase4_refined/mobility_RURAL_run3.png
+========================================================================================================================
+Emergency Scenario: RURAL | Run 3 | Runtime=6.64 s
+FP=2 | FN=0 | Precision=0.500 | Recall=1.000 | F1=0.667
+Emergency events=40 | Raw alerts=4 | Suppressed=0 | Avg clearance=5.00s
+Saved: plots_phase4_refined/network_topology_start_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_mid_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_final_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/mobility_CITY_CENTER_run1.png
+========================================================================================================================
+Emergency Scenario: CITY_CENTER | Run 1 | Runtime=235.19 s
+FP=4 | FN=0 | Precision=0.789 | Recall=1.000 | F1=0.882
+Emergency events=40 | Raw alerts=9 | Suppressed=4 | Avg clearance=2.73s
+Saved: plots_phase4_refined/network_topology_start_CITY_CENTER_run2.png
+Saved: plots_phase4_refined/network_topology_mid_CITY_CENTER_run2.png
+Saved: plots_phase4_refined/network_topology_final_CITY_CENTER_run2.png
+Saved: plots_phase4_refined/mobility_CITY_CENTER_run2.png
+========================================================================================================================
+Emergency Scenario: CITY_CENTER | Run 2 | Runtime=238.59 s
+FP=3 | FN=0 | Precision=0.875 | Recall=1.000 | F1=0.933
+Emergency events=40 | Raw alerts=23 | Suppressed=4 | Avg clearance=6.67s
+Saved: plots_phase4_refined/network_topology_start_CITY_CENTER_run3.png
+Saved: plots_phase4_refined/network_topology_mid_CITY_CENTER_run3.png
+Saved: plots_phase4_refined/network_topology_final_CITY_CENTER_run3.png
+Saved: plots_phase4_refined/mobility_CITY_CENTER_run3.png
+========================================================================================================================
+Emergency Scenario: CITY_CENTER | Run 3 | Runtime=238.56 s
+FP=0 | FN=0 | Precision=1.000 | Recall=1.000 | F1=1.000
+Emergency events=40 | Raw alerts=27 | Suppressed=5 | Avg clearance=0.00s
+
+Saved:
+  results_phase4_emergency_v2/qauth5g_emergency_runs.csv
+  results_phase4_emergency_v2/qauth5g_emergency_runs.json
+  results_phase4_emergency_v2/qauth5g_emergency_averages.csv
+  results_phase4_emergency_v2/qauth5g_emergency_averages.json

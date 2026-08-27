@@ -1,0 +1,233 @@
+Loaded base simulator: qauth5g_attack_tuned_highway_rural.py
+Running combined companion experiments for MITM, JAMMING, and MALWARE attacks...
+Saved: plots_phase4_refined/network_topology_start_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/network_topology_final_TEST_SMALL_run1.png
+Saved: plots_phase4_refined/mobility_TEST_SMALL_run1.png
+========================================================================================================================
+Extra-Attacks Scenario: TEST_SMALL | Run 1 | Runtime=3.02 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {'JAMMING': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Legit BSM PDR=99.01% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: TEST_SMALL | Run 2 | Runtime=2.15 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Legit BSM PDR=98.98% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: TEST_SMALL | Run 3 | Runtime=1.87 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Legit BSM PDR=99.02% | Malicious BSM accept=0.00%
+
+########################################################################################################################
+AVERAGED EXTRA-ATTACKS SUMMARY | Scenario: TEST_SMALL | Runs: 3
+Attempts: {'JAMMING': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Avg legit BSM PDR=99.00% | Avg malicious BSM accept=0.00%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_mid_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/network_topology_final_URBAN_CONGESTED_run1.png
+Saved: plots_phase4_refined/mobility_URBAN_CONGESTED_run1.png
+========================================================================================================================
+Extra-Attacks Scenario: URBAN_CONGESTED | Run 1 | Runtime=77.44 s
+Reports=8 | gNB req=2 | revocations=2
+Attempts: {'MALWARE': 2, 'JAMMING': 2, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 2, 'MITM': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 6, 'POSITION_INCONSISTENT': 6, 'SENSOR_CONFLICT': 7, 'OLD_SEQUENCE': 2}
+Legit BSM PDR=97.43% | Malicious BSM accept=2.53%
+========================================================================================================================
+Extra-Attacks Scenario: URBAN_CONGESTED | Run 2 | Runtime=80.98 s
+Reports=7 | gNB req=0 | revocations=0
+Attempts: {'MALWARE': 2, 'JAMMING': 4}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 2}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 4, 'POSITION_INCONSISTENT': 4, 'SENSOR_CONFLICT': 7, 'OLD_SEQUENCE': 1}
+Legit BSM PDR=98.25% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: URBAN_CONGESTED | Run 3 | Runtime=83.60 s
+Reports=3 | gNB req=0 | revocations=0
+Attempts: {'JAMMING': 4, 'MALWARE': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 2, 'POSITION_INCONSISTENT': 2, 'SENSOR_CONFLICT': 3, 'OLD_SEQUENCE': 1}
+Legit BSM PDR=98.30% | Malicious BSM accept=0.00%
+
+########################################################################################################################
+AVERAGED EXTRA-ATTACKS SUMMARY | Scenario: URBAN_CONGESTED | Runs: 3
+Attempts: {'MALWARE': 5, 'JAMMING': 10, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 5, 'MITM': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 12, 'POSITION_INCONSISTENT': 12, 'SENSOR_CONFLICT': 17, 'OLD_SEQUENCE': 4}
+Avg legit BSM PDR=97.99% | Avg malicious BSM accept=0.84%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_mid_HIGHWAY_run1.png
+Saved: plots_phase4_refined/network_topology_final_HIGHWAY_run1.png
+Saved: plots_phase4_refined/mobility_HIGHWAY_run1.png
+========================================================================================================================
+Extra-Attacks Scenario: HIGHWAY | Run 1 | Runtime=76.32 s
+Reports=71 | gNB req=2 | revocations=2
+Attempts: {'JAMMING': 1, 'MALWARE': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 73, 'POSITION_INCONSISTENT': 69, 'SENSOR_CONFLICT': 4}
+Legit BSM PDR=97.88% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: HIGHWAY | Run 2 | Runtime=76.18 s
+Reports=67 | gNB req=1 | revocations=1
+Attempts: {'JAMMING': 3, 'MALWARE': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 69, 'POSITION_INCONSISTENT': 64, 'SENSOR_CONFLICT': 4}
+Legit BSM PDR=98.62% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: HIGHWAY | Run 3 | Runtime=74.54 s
+Reports=67 | gNB req=2 | revocations=2
+Attempts: {'JAMMING': 1, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MITM': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 63, 'POSITION_INCONSISTENT': 62, 'INVALID_MAC': 17}
+Legit BSM PDR=97.50% | Malicious BSM accept=0.00%
+
+########################################################################################################################
+AVERAGED EXTRA-ATTACKS SUMMARY | Scenario: HIGHWAY | Runs: 3
+Attempts: {'JAMMING': 5, 'MALWARE': 2, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 2, 'MITM': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 205, 'POSITION_INCONSISTENT': 195, 'SENSOR_CONFLICT': 8, 'INVALID_MAC': 17}
+Avg legit BSM PDR=98.00% | Avg malicious BSM accept=0.00%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_mid_RURAL_run1.png
+Saved: plots_phase4_refined/network_topology_final_RURAL_run1.png
+Saved: plots_phase4_refined/mobility_RURAL_run1.png
+========================================================================================================================
+Extra-Attacks Scenario: RURAL | Run 1 | Runtime=6.11 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {'JAMMING': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Legit BSM PDR=98.97% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: RURAL | Run 2 | Runtime=5.18 s
+Reports=3 | gNB req=1 | revocations=1
+Attempts: {'MALWARE': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 1}
+Successful events: {}
+Evidence: {'SENSOR_CONFLICT': 3, 'IMPOSSIBLE_SPEED': 3, 'POSITION_INCONSISTENT': 1}
+Legit BSM PDR=97.25% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: RURAL | Run 3 | Runtime=4.96 s
+Reports=0 | gNB req=0 | revocations=0
+Attempts: {}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {}
+Successful events: {}
+Evidence: {}
+Legit BSM PDR=99.06% | Malicious BSM accept=0.00%
+
+########################################################################################################################
+AVERAGED EXTRA-ATTACKS SUMMARY | Scenario: RURAL | Runs: 3
+Attempts: {'JAMMING': 1, 'MALWARE': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 1}
+Successful events: {}
+Evidence: {'SENSOR_CONFLICT': 3, 'IMPOSSIBLE_SPEED': 3, 'POSITION_INCONSISTENT': 1}
+Avg legit BSM PDR=98.42% | Avg malicious BSM accept=0.00%
+########################################################################################################################
+Saved: plots_phase4_refined/network_topology_start_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_mid_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/network_topology_final_CITY_CENTER_run1.png
+Saved: plots_phase4_refined/mobility_CITY_CENTER_run1.png
+========================================================================================================================
+Extra-Attacks Scenario: CITY_CENTER | Run 1 | Runtime=246.13 s
+Reports=4 | gNB req=0 | revocations=0
+Attempts: {'JAMMING': 6, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MITM': 1}
+Successful events: {}
+Evidence: {'INVALID_MAC': 18}
+Legit BSM PDR=97.33% | Malicious BSM accept=0.00%
+========================================================================================================================
+Extra-Attacks Scenario: CITY_CENTER | Run 2 | Runtime=220.53 s
+Reports=15 | gNB req=1 | revocations=1
+Attempts: {'MALWARE': 4, 'JAMMING': 5, 'MITM': 1}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MALWARE': 4, 'MITM': 1}
+Successful events: {}
+Evidence: {'IMPOSSIBLE_SPEED': 13, 'POSITION_INCONSISTENT': 13, 'SENSOR_CONFLICT': 16}
+Legit BSM PDR=97.17% | Malicious BSM accept=0.54%
+========================================================================================================================
+Extra-Attacks Scenario: CITY_CENTER | Run 3 | Runtime=243.38 s
+Reports=13 | gNB req=1 | revocations=1
+Attempts: {'JAMMING': 4, 'MALWARE': 1, 'MITM': 2}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MITM': 2, 'MALWARE': 1}
+Successful events: {}
+Evidence: {'OLD_SEQUENCE': 15, 'INVALID_MAC': 7, 'IMPOSSIBLE_SPEED': 5, 'POSITION_INCONSISTENT': 5, 'SENSOR_CONFLICT': 5}
+Legit BSM PDR=96.98% | Malicious BSM accept=3.70%
+
+########################################################################################################################
+AVERAGED EXTRA-ATTACKS SUMMARY | Scenario: CITY_CENTER | Runs: 3
+Attempts: {'JAMMING': 15, 'MITM': 4, 'MALWARE': 5}
+Protocol-detected events: {}
+MDS-detected events: {}
+Prevented events: {'MITM': 4, 'MALWARE': 5}
+Successful events: {}
+Evidence: {'INVALID_MAC': 25, 'IMPOSSIBLE_SPEED': 18, 'POSITION_INCONSISTENT': 18, 'SENSOR_CONFLICT': 21, 'OLD_SEQUENCE': 15}
+Avg legit BSM PDR=97.16% | Avg malicious BSM accept=1.41%
+########################################################################################################################
+
+Saved:
+  results_phase4_extra_attacks_v3/qauth5g_extra_attacks_runs.csv
+  results_phase4_extra_attacks_v3/qauth5g_extra_attacks_runs.json
+  results_phase4_extra_attacks_v3/qauth5g_extra_attacks_averages.csv
+  results_phase4_extra_attacks_v3/qauth5g_extra_attacks_averages.json

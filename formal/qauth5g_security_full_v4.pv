@@ -1,0 +1,265 @@
+(* =============================================================== *)
+(* Q-Auth5G strengthened symbolic security model (ProVerif)         *)
+(* Version v4: signed V2I request + credential-bound report path    *)
+(* =============================================================== *)
+
+set verboseClauses = explained.
+
+type key.
+type skey.
+type pkey.
+type pid.
+type seqnum.
+type timestamp.
+
+free c : channel.
+
+(* Public tags *)
+free supi_tag   : bitstring.
+free pqseed_tag : bitstring.
+free v2i_tag    : bitstring.
+free phase3_tag : bitstring.
+free report_tag : bitstring.
+free revoke_tag : bitstring.
+
+(* Long-term secrets *)
+free KAMF    : bitstring [private].
+free sk_etmu : skey      [private].
+free sk_gnb  : skey      [private].
+free sk_obu  : skey      [private].
+
+(* Public-key relation *)
+fun pk(skey) : pkey.
+
+(* Encoding helpers *)
+fun pair(bitstring, bitstring) : bitstring.
+fun triple(bitstring, bitstring, bitstring) : bitstring.
+fun quad(bitstring, bitstring, bitstring, bitstring) : bitstring.
+fun pid_to_bits(pid) : bitstring.
+fun seq_to_bits(seqnum) : bitstring.
+fun ts_to_bits(timestamp) : bitstring.
+fun pkey_to_bits(pkey) : bitstring.
+
+(* Credential encoding *)
+fun credential(pid, pkey) : bitstring.
+
+(* Symmetric encryption *)
+fun senc(bitstring, key) : bitstring.
+reduc forall m:bitstring, k:key; sdec(senc(m, k), k) = m.
+
+(* Signatures *)
+fun sign(bitstring, skey) : bitstring.
+reduc forall m:bitstring, sk:skey; verify(sign(m, sk), pk(sk)) = m.
+
+(* MAC *)
+fun hmac(bitstring, key) : bitstring.
+
+(* Protocol derivations: private so attacker cannot invoke them *)
+fun derive_seedpq(bitstring, bitstring) : bitstring [private].
+fun derive_pid(bitstring, bitstring, bitstring) : pid [private].
+fun derive_v2i(bitstring, bitstring) : key [private].
+fun derive_v2v(bitstring, pid, pid) : key [private].
+fun derive_kmac(key, timestamp) : key [private].
+
+(* =============================================================== *)
+(* Events                                                          *)
+(* =============================================================== *)
+
+event begin_phase1_etmu(pkey).
+event end_phase1_gnb(pkey).
+
+event begin_V2I_OBU(pid).
+event end_V2I_GNB(pid).
+
+event begin_FULL_sent(pid, pid).
+event end_FULL_accepted(pid, pid).
+
+event begin_BSM_sent(pid, pid, seqnum).
+event end_BSM_accepted(pid, pid, seqnum).
+
+event begin_report_obu(pid, pid).
+event end_report_gnb(pid, pid).
+event end_revoke_etmu(pid, pid).
+
+(* =============================================================== *)
+(* Phase 1: ETMU certifies gNB                                     *)
+(* =============================================================== *)
+
+let ETMU_Phase1 =
+    in(c, gpk:pkey);
+    event begin_phase1_etmu(gpk);
+    out(c, sign(pkey_to_bits(gpk), sk_etmu)).
+
+let GNB_Phase1 =
+    out(c, pk(sk_gnb));
+    in(c, cert_gnb:bitstring);
+    if verify(cert_gnb, pk(sk_etmu)) = pkey_to_bits(pk(sk_gnb)) then
+        event end_phase1_gnb(pk(sk_gnb))
+    else
+        0.
+
+(* =============================================================== *)
+(* Phase 2 + Phase 3 verifier                                      *)
+(* =============================================================== *)
+
+let GNB_Verifier =
+    (* -------- Phase 2: signed V2I bootstrap -------- *)
+    in(c, (v2i_msg:bitstring, sig_v2i:bitstring, pk_obu_msg:pkey));
+
+    if verify(sig_v2i, pk_obu_msg) = v2i_msg then
+        in(c, pid_u:pid);
+        in(c, rand:bitstring);
+        in(c, sn:bitstring);
+
+        if v2i_msg = quad(v2i_tag, pid_to_bits(pid_u), rand, sn) then
+            if pid_u = derive_pid(KAMF, rand, sn) then
+                let ks_v2i = derive_v2i(KAMF, pqseed_tag) in
+                let cred_u = credential(pid_u, pk_obu_msg) in
+                let credsig_u = sign(cred_u, sk_gnb) in
+                event end_V2I_GNB(pid_u);
+                out(c, senc(pair(cred_u, credsig_u), ks_v2i));
+
+                (* -------- Phase 3: FULL beacon -------- *)
+                in(c, (full_msg:bitstring, sig_full:bitstring, pk_i:pkey));
+                if verify(sig_full, pk_i) = full_msg then
+                    in(c, pid_i:pid);
+                    in(c, pid_j:pid);
+                    in(c, eph_shared:bitstring);
+
+                    if full_msg = quad(credential(pid_i, pk_i),
+                                       sign(credential(pid_i, pk_i), sk_gnb),
+                                       pair(pid_to_bits(pid_i), pid_to_bits(pid_j)),
+                                       eph_shared) then
+                        let kv2v = derive_v2v(eph_shared, pid_i, pid_j) in
+                        event end_FULL_accepted(pid_i, pid_j);
+
+                        (* -------- Protected BSM -------- *)
+                        in(c, (payload:bitstring, mac1:bitstring, s:seqnum, ts2:timestamp));
+                        let kmac = derive_kmac(kv2v, ts2) in
+                        if mac1 = hmac(pair(pair(payload, pid_to_bits(pid_i)), seq_to_bits(s)), kmac) then
+                            event end_BSM_accepted(pid_i, pid_j, s)
+                        else
+                            0
+                    else
+                        0
+                else
+                    0
+            else
+                0
+        else
+            0
+    else
+        0.
+
+(* =============================================================== *)
+(* Phase 4: credential-bound report forwarding and revocation      *)
+(* =============================================================== *)
+
+let GNB_ReportForwarder =
+    in(c, (report_body:bitstring, report_sig:bitstring, cred_rep:bitstring, credsig_rep:bitstring, pk_rep:pkey));
+    if verify(credsig_rep, pk(sk_gnb)) = cred_rep then
+        in(c, reporter:pid);
+        in(c, target:pid);
+
+        if cred_rep = credential(reporter, pk_rep) then
+            if verify(report_sig, pk_rep) = report_body then
+                if report_body = triple(report_tag, pid_to_bits(reporter), pid_to_bits(target)) then
+                    event end_report_gnb(reporter, target);
+                    let req_body = triple(revoke_tag, pid_to_bits(reporter), pid_to_bits(target)) in
+                    out(c, (req_body, sign(req_body, sk_gnb), reporter, target))
+                else
+                    0
+            else
+                0
+        else
+            0
+    else
+        0.
+
+let ETMU_Revoke =
+    in(c, (req_body:bitstring, req_sig:bitstring, reporter:pid, target:pid));
+    if verify(req_sig, pk(sk_gnb)) = req_body then
+        if req_body = triple(revoke_tag, pid_to_bits(reporter), pid_to_bits(target)) then
+            event end_revoke_etmu(reporter, target)
+        else
+            0
+    else
+        0.
+
+(* =============================================================== *)
+(* Honest OBU initiator                                            *)
+(* =============================================================== *)
+
+let OBU =
+    new rand:bitstring;
+    new sn:bitstring;
+
+    let seedpq = derive_seedpq(KAMF, supi_tag) in
+    let pid_u = derive_pid(KAMF, rand, sn) in
+    let ks_v2i = derive_v2i(KAMF, pqseed_tag) in
+
+    (* -------- Phase 2 -------- *)
+    let v2i_msg = quad(v2i_tag, pid_to_bits(pid_u), rand, sn) in
+    let sig_v2i = sign(v2i_msg, sk_obu) in
+    event begin_V2I_OBU(pid_u);
+    out(c, (v2i_msg, sig_v2i, pk(sk_obu)));
+    out(c, pid_u);
+    out(c, rand);
+    out(c, sn);
+
+    in(c, x:bitstring);
+    if sdec(x, ks_v2i) = pair(credential(pid_u, pk(sk_obu)),
+                              sign(credential(pid_u, pk(sk_obu)), sk_gnb)) then
+        (* -------- Phase 3 -------- *)
+        new eph_shared:bitstring;
+        let full_msg =
+            quad(credential(pid_u, pk(sk_obu)),
+                 sign(credential(pid_u, pk(sk_obu)), sk_gnb),
+                 pair(pid_to_bits(pid_u), pid_to_bits(pid_u)),
+                 eph_shared) in
+        let sig_full = sign(full_msg, sk_obu) in
+        event begin_FULL_sent(pid_u, pid_u);
+        out(c, (full_msg, sig_full, pk(sk_obu)));
+        out(c, pid_u);
+        out(c, pid_u);
+        out(c, eph_shared);
+
+        new payload:bitstring;
+        new s:seqnum;
+        new ts2:timestamp;
+        let kv2v = derive_v2v(eph_shared, pid_u, pid_u) in
+        let kmac = derive_kmac(kv2v, ts2) in
+        let mac1 = hmac(pair(pair(payload, pid_to_bits(pid_u)), seq_to_bits(s)), kmac) in
+        event begin_BSM_sent(pid_u, pid_u, s);
+        out(c, (payload, mac1, s, ts2));
+
+        (* -------- Phase 4 -------- *)
+        new target:pid;
+        let report_body = triple(report_tag, pid_to_bits(pid_u), pid_to_bits(target)) in
+        let report_sig = sign(report_body, sk_obu) in
+        event begin_report_obu(pid_u, target);
+        out(c, (report_body,
+                report_sig,
+                credential(pid_u, pk(sk_obu)),
+                sign(credential(pid_u, pk(sk_obu)), sk_gnb),
+                pk(sk_obu)));
+        out(c, pid_u);
+        out(c, target)
+    else
+        0.
+
+(* =============================================================== *)
+(* Queries                                                          *)
+(* =============================================================== *)
+
+query attacker(KAMF).
+
+query gpk:pkey; event(end_phase1_gnb(gpk)) ==> event(begin_phase1_etmu(gpk)).
+query p:pid; event(end_V2I_GNB(p)) ==> event(begin_V2I_OBU(p)).
+query a:pid, b:pid; event(end_FULL_accepted(a,b)) ==> event(begin_FULL_sent(a,b)).
+query a:pid, b:pid, s:seqnum; event(end_BSM_accepted(a,b,s)) ==> event(begin_BSM_sent(a,b,s)).
+query r:pid, t:pid; event(end_report_gnb(r,t)) ==> event(begin_report_obu(r,t)).
+query r:pid, t:pid; event(end_revoke_etmu(r,t)) ==> event(begin_report_obu(r,t)).
+
+process
+    (!ETMU_Phase1) | (!GNB_Phase1) | (!GNB_Verifier) | (!GNB_ReportForwarder) | (!ETMU_Revoke) | (!OBU)

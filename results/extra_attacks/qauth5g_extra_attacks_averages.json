@@ -1,0 +1,135 @@
+[
+  {
+    "scenario": "TEST_SMALL",
+    "runs": 3,
+    "extra_attacks_note": "Combined companion experiment for MITM, JAMMING, and MALWARE attacks using the tuned Q-Auth5G Phase-4 simulator.",
+    "runtime_s": 2.347274041424195,
+    "phase4_reports_created_total": 0.0,
+    "phase4_gnb_requests_created_total": 0.0,
+    "phase4_revocation_commands_issued_total": 0.0,
+    "phase4_legit_bsm_pdr_percent": 99.00205452137938,
+    "phase4_malicious_bsm_accept_rate_percent": 0.0,
+    "extra_attempts_by_attack": {
+      "JAMMING": 1
+    },
+    "extra_protocol_detected_by_attack": {},
+    "extra_mds_detected_by_attack": {},
+    "extra_prevented_by_attack": {},
+    "extra_successful_by_attack": {},
+    "phase4_evidence_by_type": {}
+  },
+  {
+    "scenario": "URBAN_CONGESTED",
+    "runs": 3,
+    "extra_attacks_note": "Combined companion experiment for MITM, JAMMING, and MALWARE attacks using the tuned Q-Auth5G Phase-4 simulator.",
+    "runtime_s": 80.67084145297606,
+    "phase4_reports_created_total": 6.0,
+    "phase4_gnb_requests_created_total": 0.6666666666666666,
+    "phase4_revocation_commands_issued_total": 0.6666666666666666,
+    "phase4_legit_bsm_pdr_percent": 97.99385117186897,
+    "phase4_malicious_bsm_accept_rate_percent": 0.8438818565400844,
+    "extra_attempts_by_attack": {
+      "MALWARE": 5,
+      "JAMMING": 10,
+      "MITM": 1
+    },
+    "extra_protocol_detected_by_attack": {},
+    "extra_mds_detected_by_attack": {},
+    "extra_prevented_by_attack": {
+      "MALWARE": 5,
+      "MITM": 1
+    },
+    "extra_successful_by_attack": {},
+    "phase4_evidence_by_type": {
+      "IMPOSSIBLE_SPEED": 12,
+      "POSITION_INCONSISTENT": 12,
+      "SENSOR_CONFLICT": 17,
+      "OLD_SEQUENCE": 4
+    }
+  },
+  {
+    "scenario": "HIGHWAY",
+    "runs": 3,
+    "extra_attacks_note": "Combined companion experiment for MITM, JAMMING, and MALWARE attacks using the tuned Q-Auth5G Phase-4 simulator.",
+    "runtime_s": 75.6798270015667,
+    "phase4_reports_created_total": 68.33333333333333,
+    "phase4_gnb_requests_created_total": 1.6666666666666667,
+    "phase4_revocation_commands_issued_total": 1.6666666666666667,
+    "phase4_legit_bsm_pdr_percent": 97.99981764456722,
+    "phase4_malicious_bsm_accept_rate_percent": 0.0,
+    "extra_attempts_by_attack": {
+      "JAMMING": 5,
+      "MALWARE": 2,
+      "MITM": 1
+    },
+    "extra_protocol_detected_by_attack": {},
+    "extra_mds_detected_by_attack": {},
+    "extra_prevented_by_attack": {
+      "MALWARE": 2,
+      "MITM": 1
+    },
+    "extra_successful_by_attack": {},
+    "phase4_evidence_by_type": {
+      "IMPOSSIBLE_SPEED": 205,
+      "POSITION_INCONSISTENT": 195,
+      "SENSOR_CONFLICT": 8,
+      "INVALID_MAC": 17
+    }
+  },
+  {
+    "scenario": "RURAL",
+    "runs": 3,
+    "extra_attacks_note": "Combined companion experiment for MITM, JAMMING, and MALWARE attacks using the tuned Q-Auth5G Phase-4 simulator.",
+    "runtime_s": 5.418999151016275,
+    "phase4_reports_created_total": 1.0,
+    "phase4_gnb_requests_created_total": 0.3333333333333333,
+    "phase4_revocation_commands_issued_total": 0.3333333333333333,
+    "phase4_legit_bsm_pdr_percent": 98.42413842324999,
+    "phase4_malicious_bsm_accept_rate_percent": 0.0,
+    "extra_attempts_by_attack": {
+      "JAMMING": 1,
+      "MALWARE": 1
+    },
+    "extra_protocol_detected_by_attack": {},
+    "extra_mds_detected_by_attack": {},
+    "extra_prevented_by_attack": {
+      "MALWARE": 1
+    },
+    "extra_successful_by_attack": {},
+    "phase4_evidence_by_type": {
+      "SENSOR_CONFLICT": 3,
+      "IMPOSSIBLE_SPEED": 3,
+      "POSITION_INCONSISTENT": 1
+    }
+  },
+  {
+    "scenario": "CITY_CENTER",
+    "runs": 3,
+    "extra_attacks_note": "Combined companion experiment for MITM, JAMMING, and MALWARE attacks using the tuned Q-Auth5G Phase-4 simulator.",
+    "runtime_s": 236.6796607952565,
+    "phase4_reports_created_total": 10.666666666666666,
+    "phase4_gnb_requests_created_total": 0.6666666666666666,
+    "phase4_revocation_commands_issued_total": 0.6666666666666666,
+    "phase4_legit_bsm_pdr_percent": 97.15874993145837,
+    "phase4_malicious_bsm_accept_rate_percent": 1.4147480814147482,
+    "extra_attempts_by_attack": {
+      "JAMMING": 15,
+      "MITM": 4,
+      "MALWARE": 5
+    },
+    "extra_protocol_detected_by_attack": {},
+    "extra_mds_detected_by_attack": {},
+    "extra_prevented_by_attack": {
+      "MITM": 4,
+      "MALWARE": 5
+    },
+    "extra_successful_by_attack": {},
+    "phase4_evidence_by_type": {
+      "INVALID_MAC": 25,
+      "IMPOSSIBLE_SPEED": 18,
+      "POSITION_INCONSISTENT": 18,
+      "SENSOR_CONFLICT": 21,
+      "OLD_SEQUENCE": 15
+    }
+  }
+]

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Q-Auth5G Reproducibility Repository"
+message: "If you use this software or experimental material, please cite the Q-Auth5G paper."
+type: software
+authors:
+  - family-names: "Abdel Hakeem"
+    given-names: "Shimaa A."
+  - family-names: "Kim"
+    given-names: "HyungWon"
+preferred-citation:
+  type: article
+  title: "Q-Auth5G: A Low-Overhead Post-Quantum Authentication Protocol for 5G-V2X Systems"
+  authors:
+    - family-names: "Abdel Hakeem"
+      given-names: "Shimaa A."
+    - family-names: "Kim"
+      given-names: "HyungWon"
+  journal: "IEEE Internet of Things Journal"
+  volume: 13
+  issue: 16
+  year: 2026
+  doi: "10.1109/JIOT.2026.3698543"
